@@ -1,0 +1,100 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "The maximum convex-hull area of a square-grid polyplet",
+    "description": "For every positive integer n the maximum area of the convex hull of a king-connected union of n unit grid squares is n + floor(n²/4). The theorem includes an attaining construction for every n.",
+    "authors": [
+      "Pragyaan Gaur"
+    ],
+    "responsible_maintainers": [
+      "Pragyaan Gaur"
+    ],
+    "license": "MIT"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "classification": {
+    "arxiv": [
+      "math.MG",
+      "math.CO"
+    ],
+    "msc2020": [
+      "52C20",
+      "52A38",
+      "05B50"
+    ]
+  },
+  "sources": [
+    {
+      "title": "The maximum convex-hull area of a square-grid polyplet",
+      "authors": [
+        "Pragyaan Gaur"
+      ],
+      "type": "paper",
+      "id": "https://github.com/pragyaangaur/discrete-geometry/blob/0c83dae395c22f03e85eedb2fbdf314782a9fcfd/preprints/polyplet-maximum/paper.pdf",
+      "location": "Paper 001, Zenodo 10.5281/zenodo.25339315",
+      "relationship": "formalizes",
+      "author_endorsement": "participated"
+    },
+    {
+      "title": "Polyominoes with maximum convex hull: a diploma thesis and beyond",
+      "authors": [
+        "Sascha Kurz"
+      ],
+      "type": "paper",
+      "id": "arXiv:2612.18485",
+      "relationship": "background"
+    }
+  ],
+  "related_formalizations": [],
+  "status": {
+    "scope": "The upper bound and existence of an attaining connected arrangement, in literal unit-square coordinates.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "DiscreteGeometry.polyplet_max",
+        "file": "Paper001Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "paper-001/comparator.json"
+      }
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [],
+        "framework": "AI-assisted research agents",
+        "tool_setup": "Assisted mathematical arguments, manuscript preparation and Lean proof development in the public collection."
+      },
+      {
+        "method": "agent",
+        "models": [
+          "GPT-6"
+        ],
+        "framework": "Codex",
+        "tool_setup": "Ported proof dependencies to the Lean module system, prepared the independent statement surface and performed verification."
+      }
+    ],
+    "notes": "The author directed the research. Original model versions are not all recorded here. No AI system is an author."
+  },
+  "fidelity": {
+    "divergences": "The upper bound and existence of an attaining connected arrangement, in literal unit-square coordinates."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "notes": "The statement was compared with the manuscript and mechanically checked. Independent human mathematical review is pending."
+  }
+}

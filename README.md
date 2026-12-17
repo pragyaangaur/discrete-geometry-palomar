@@ -4,4 +4,6 @@ Standalone statement surfaces and complete Lean developments for principal resul
 
 - [Paper 007 — Every intermediate convex-hull area occurs for polyiamonds](paper-007/formalization.yaml)
 
+- [Paper 001 — The maximum convex-hull area of a square-grid polyplet](paper-001/formalization.yaml)
+
 Each selected result has independent Mathlib-only Challenge declarations and a Solution linked to the full ported proof. Challenge placeholders are intentional. The papers and formalizations await independent mathematical review.

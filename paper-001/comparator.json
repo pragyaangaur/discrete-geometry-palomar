@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Paper001Challenge",
+  "solution_module": "Paper001Solution",
+  "theorem_names": [
+    "DiscreteGeometry.polyplet_max"
+  ],
+  "definition_names": [
+    "HullPlane.cell",
+    "HullPlane.region",
+    "DiscreteGeometry.kingGraph",
+    "DiscreteGeometry.IsPolyplet"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
