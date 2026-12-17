@@ -13,7 +13,6 @@
     "DiscreteGeometry.Regular.faces",
     "DiscreteGeometry.Regular.cell",
     "DiscreteGeometry.Regular.strictCell",
-    "DiscreteGeometry.Regular.Layout",
     "DiscreteGeometry.Regular.region",
     "DiscreteGeometry.Regular.best",
     "DiscreteGeometry.Regular.M"
