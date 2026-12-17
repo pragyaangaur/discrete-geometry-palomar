@@ -1,0 +1,100 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "The leading convex-hull area coefficient for odd regular polygon cells",
+    "description": "For odd k ≥ 5, the supremum of convex-hull area of the modeled edge-connected nonoverlapping arrangements of n unit-side regular k-gons, normalized by one cell area, equals cos²(π/(2k)) cot(π/k) cot(π/(2k)) n²/k² up to O(n) for fixed k.",
+    "authors": [
+      "Pragyaan Gaur"
+    ],
+    "responsible_maintainers": [
+      "Pragyaan Gaur"
+    ],
+    "license": "MIT"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "classification": {
+    "arxiv": [
+      "math.MG",
+      "math.CO"
+    ],
+    "msc2020": [
+      "52C20",
+      "52A38",
+      "05B50"
+    ]
+  },
+  "sources": [
+    {
+      "title": "The leading convex-hull area coefficient for odd regular polygon cells",
+      "authors": [
+        "Pragyaan Gaur"
+      ],
+      "type": "paper",
+      "id": "https://github.com/pragyaangaur/discrete-geometry/blob/0c83dae395c22f03e85eedb2fbdf314782a9fcfd/preprints/odd-polygon-leading-term/paper.pdf",
+      "location": "Paper 003, Zenodo 10.5281/zenodo.25339315",
+      "relationship": "formalizes",
+      "author_endorsement": "participated"
+    },
+    {
+      "title": "Polyominoes with maximum convex hull: a diploma thesis and beyond",
+      "authors": [
+        "Sascha Kurz"
+      ],
+      "type": "paper",
+      "id": "arXiv:2612.18485",
+      "relationship": "background"
+    }
+  ],
+  "related_formalizations": [],
+  "status": {
+    "scope": "The asymptotic coefficient for the explicit Layout model, with a bipartition by orientation, alternating graph edges, prescribed center steps and packing of strict cells. Equivalence to all geometric arrangements is not independently proved by the compared theorem.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "DiscreteGeometry.Regular.odd_polygon",
+        "file": "Paper003Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "paper-003/comparator.json"
+      }
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [],
+        "framework": "AI-assisted research agents",
+        "tool_setup": "Assisted mathematical arguments, manuscript preparation and Lean proof development in the public collection."
+      },
+      {
+        "method": "agent",
+        "models": [
+          "GPT-6"
+        ],
+        "framework": "Codex",
+        "tool_setup": "Ported proof dependencies to the Lean module system, prepared the independent statement surface and performed verification."
+      }
+    ],
+    "notes": "The author directed the research. Original model versions are not all recorded here. No AI system is an author."
+  },
+  "fidelity": {
+    "divergences": "The asymptotic coefficient for the explicit Layout model, with a bipartition by orientation, alternating graph edges, prescribed center steps and packing of strict cells. Equivalence to all geometric arrangements is not independently proved by the compared theorem."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "notes": "The statement was compared with the manuscript and mechanically checked. Independent human mathematical review is pending."
+  }
+}

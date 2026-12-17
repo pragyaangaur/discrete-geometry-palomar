@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Paper003Challenge",
+  "solution_module": "Paper003Solution",
+  "theorem_names": [
+    "DiscreteGeometry.Regular.odd_polygon"
+  ],
+  "definition_names": [
+    "DiscreteGeometry.TwoStep.Alternates",
+    "DiscreteGeometry.Sine.Plane",
+    "DiscreteGeometry.Sine.normal",
+    "DiscreteGeometry.Zigzag.proj",
+    "DiscreteGeometry.Regular.cap",
+    "DiscreteGeometry.Regular.faces",
+    "DiscreteGeometry.Regular.cell",
+    "DiscreteGeometry.Regular.strictCell",
+    "DiscreteGeometry.Regular.Layout",
+    "DiscreteGeometry.Regular.region",
+    "DiscreteGeometry.Regular.best",
+    "DiscreteGeometry.Regular.M"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
