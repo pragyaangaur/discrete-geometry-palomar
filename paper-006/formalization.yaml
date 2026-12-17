@@ -1,0 +1,133 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Maximum-volume polycubes with one more cell than a simplex",
+    "description": "For every dimension d ≥ 1, maximizers with d+2 cells are exactly those grown with one step per axis except for a doubled axis with extent two. Up to signed coordinate permutations and translation, they correspond to abstract trees on d+2 vertices with an unordered marked pair of distinct edges. The four compared declarations give the extremal characterization, the equivalence by marked graph isomorphism, and realization of every marked tree.",
+    "authors": [
+      "Pragyaan Gaur"
+    ],
+    "responsible_maintainers": [
+      "Pragyaan Gaur"
+    ],
+    "license": "MIT"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "classification": {
+    "arxiv": [
+      "math.MG",
+      "math.CO"
+    ],
+    "msc2020": [
+      "52C20",
+      "52A38",
+      "05B50"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Maximum-volume polycubes with one more cell than a simplex",
+      "authors": [
+        "Pragyaan Gaur"
+      ],
+      "type": "paper",
+      "id": "https://github.com/pragyaangaur/discrete-geometry/blob/0c83dae395c22f03e85eedb2fbdf314782a9fcfd/preprints/dplus2-polycubes/paper.pdf",
+      "location": "Paper 006, Zenodo 10.5281/zenodo.25339315",
+      "relationship": "formalizes",
+      "author_endorsement": "participated"
+    },
+    {
+      "title": "Polyominoes with maximum convex hull: a diploma thesis and beyond",
+      "authors": [
+        "Sascha Kurz"
+      ],
+      "type": "paper",
+      "id": "arXiv:2612.18485",
+      "relationship": "background"
+    }
+  ],
+  "related_formalizations": [],
+  "status": {
+    "scope": "The extremal characterization and both directions of the marked-tree correspondence, in the connected unit-cube lattice model. The volume expression F(bal) is the sharp known bound proved in the development.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "DiscreteGeometry.Dim.dplus2_iff",
+        "file": "Paper006Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "paper-006/comparator.json"
+      },
+      {
+        "declaration": "DiscreteGeometry.Dim.isMax_iff_shape7",
+        "file": "Paper006Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "paper-006/comparator.json"
+      },
+      {
+        "declaration": "DiscreteGeometry.Dim.sym_iff_marked",
+        "file": "Paper006Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "paper-006/comparator.json"
+      },
+      {
+        "declaration": "DiscreteGeometry.Dim.exists_of_marked",
+        "file": "Paper006Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "paper-006/comparator.json"
+      }
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [],
+        "framework": "AI-assisted research agents",
+        "tool_setup": "Assisted mathematical arguments, manuscript preparation and Lean proof development in the public collection."
+      },
+      {
+        "method": "agent",
+        "models": [
+          "GPT-6"
+        ],
+        "framework": "Codex",
+        "tool_setup": "Ported proof dependencies to the Lean module system, prepared the independent statement surface and performed verification."
+      }
+    ],
+    "notes": "The author directed the research. Original model versions are not all recorded here. No AI system is an author."
+  },
+  "fidelity": {
+    "divergences": "The extremal characterization and both directions of the marked-tree correspondence, in the connected unit-cube lattice model. The volume expression F(bal) is the sharp known bound proved in the development."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "notes": "The statement was compared with the manuscript and mechanically checked. Independent human mathematical review is pending."
+  }
+}

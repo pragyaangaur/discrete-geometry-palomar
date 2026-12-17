@@ -24,3 +24,9 @@ name = "Paper001Challenge"
 
 [[lean_lib]]
 name = "Paper001Solution"
+
+[[lean_lib]]
+name = "Paper006Challenge"
+
+[[lean_lib]]
+name = "Paper006Solution"

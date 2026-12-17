@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Paper006Challenge",
+  "solution_module": "Paper006Solution",
+  "theorem_names": [
+    "DiscreteGeometry.Dim.dplus2_iff",
+    "DiscreteGeometry.Dim.isMax_iff_shape7",
+    "DiscreteGeometry.Dim.sym_iff_marked",
+    "DiscreteGeometry.Dim.exists_of_marked"
+  ],
+  "definition_names": [
+    "DiscreteGeometry.Cubes.toRd",
+    "DiscreteGeometry.Cubes.ccell",
+    "DiscreteGeometry.Cubes.cregion",
+    "DiscreteGeometry.Dim.cellGraph",
+    "DiscreteGeometry.Dim.IsPolycube",
+    "DiscreteGeometry.Dim.F",
+    "DiscreteGeometry.Dim.bal",
+    "DiscreteGeometry.Dim.adjG",
+    "DiscreteGeometry.Dim.IsSym",
+    "DiscreteGeometry.Dim.IsMax",
+    "DiscreteGeometry.Dim.Shape7",
+    "DiscreteGeometry.Dim.Marked"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
