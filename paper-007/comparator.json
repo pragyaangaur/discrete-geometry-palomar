@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Paper007Challenge",
+  "solution_module": "Paper007Solution",
+  "theorem_names": [
+    "DiscreteGeometry.Item10.item10a"
+  ],
+  "definition_names": [
+    "HullPlane.TCell",
+    "HullPlane.T0",
+    "HullPlane.tri",
+    "HullPlane.upDown",
+    "HullPlane.iamondGraph",
+    "HullPlane.IsPolyiamond",
+    "HullPlane.tcell",
+    "HullPlane.tregion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

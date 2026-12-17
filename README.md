@@ -1,0 +1,7 @@
+# Discrete geometry — Palomar formalizations
+
+Standalone statement surfaces and complete Lean developments for principal results in the [discrete geometry collection](https://github.com/pragyaangaur/discrete-geometry). The source manuscripts are archived at [Zenodo](https://doi.org/10.5281/zenodo.25339315). The original Lean source snapshot is pinned at `0c83dae395c22f03e85eedb2fbdf314782a9fcfd`.
+
+- [Paper 007 — Every intermediate convex-hull area occurs for polyiamonds](paper-007/formalization.yaml)
+
+Each selected result has independent Mathlib-only Challenge declarations and a Solution linked to the full ported proof. Challenge placeholders are intentional. The papers and formalizations await independent mathematical review.

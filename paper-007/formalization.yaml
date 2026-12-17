@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: Every intermediate convex-hull area occurs for polyiamonds
+  description: >-
+    For n ≥ 1 and each integer a from n to floor((n²+10n+4)/12), there is an
+    edge-connected union of n triangles in a triangular tiling whose convex hull
+    has area a in cell-area units. The theorem is constructive. Two finite families
+    of connected arrangements and arithmetic interval covering establish the result.
+    In the lattice coordinates of the Challenge the area of one cell is 1/2.
+  authors: [Pragyaan Gaur]
+  responsible_maintainers: [Pragyaan Gaur]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.MG, math.CO]
+  msc2020: [52C20, 52A38, 05B50]
+sources:
+  - title: Every intermediate convex-hull area occurs for polyiamonds
+    authors: [Pragyaan Gaur]
+    type: paper
+    id: https://github.com/pragyaangaur/discrete-geometry/blob/0c83dae395c22f03e85eedb2fbdf314782a9fcfd/preprints/polyiamond-area-spectrum/paper.pdf
+    location: Theorem 1, Paper 007, Zenodo 10.5281/zenodo.25339315
+    relationship: formalizes
+    author_endorsement: participated
+    note: The full existence theorem is stated in the Challenge and proved in the ported development.
+  - title: 'Polyominoes with maximum convex hull: a diploma thesis and beyond'
+    authors: [Sascha Kurz]
+    type: paper
+    id: arXiv:2612.18485
+    location: Section II.8
+    relationship: background
+    note: The source of the maximum area formula and the surrounding research questions.
+related_formalizations: []
+status:
+  scope: The existence result for each admissible integer area, including the exact cell count, edge connectivity and hull volume. The paper also describes integrality and the known upper bound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DiscreteGeometry.Item10.item10a
+      file: DiscreteGeometry/Item10Up.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-007/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: AI-assisted research agents
+      tool_setup: Helped develop the mathematical argument, write the manuscript and produce the Lean formalization in the public collection.
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: Prepared the independent statement surface, ported the original proof dependencies to the Lean module system and checked the result against the paper and Lean toolchain.
+  notes: The author selected and directed the research. The original model versions are not all recorded here. No AI system is credited as an author.
+fidelity:
+  divergences: >-
+    Coordinates use a linear basis of the triangular tiling: the up and down triangles
+    have area 1/2. The invertible linear map to the regular Euclidean triangular tiling
+    scales all areas by the same factor; the cell-area ratio is invariant. The Challenge
+    states the intermediate-area existence theorem, while integrality and the upper bound
+    are discussed in the paper and are not claimed as additional compared declarations.
+review:
+  status: agent-reviewed
+  notes: Statement compared with the source manuscript, and proof checked using Lean. Independent human mathematical review is pending.
+alignment:
+  statements:
+    - source: Theorem 1 of Paper 007
+      lean: DiscreteGeometry.Item10.item10a
+      module: Paper007Challenge
+      status: proved
