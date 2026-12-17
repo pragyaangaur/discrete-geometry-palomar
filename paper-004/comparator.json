@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Paper004Challenge",
+  "solution_module": "Paper004Solution",
+  "theorem_names": [
+    "DiscreteGeometry.HexArms.cells_polyhex",
+    "DiscreteGeometry.HexArms.card_cells",
+    "DiscreteGeometry.HexArms.hull_area",
+    "DiscreteGeometry.HexArms.area_deficit",
+    "DiscreteGeometry.HexArms.normalized_hull_tendsto",
+    "DiscreteGeometry.HexArms.normalized_area_tendsto",
+    "DiscreteGeometry.HexArms.affine_limit_ne_halfHexagon"
+  ],
+  "definition_names": [
+    "Polyhex.Cell",
+    "Polyhex.units",
+    "Polyhex.hexGraph",
+    "Polyhex.toPlane",
+    "Polyhex.hexVertices",
+    "Polyhex.hexagon",
+    "Polyhex.region",
+    "Polyhex.IsPolyhex",
+    "HullPlane.T0",
+    "HullPlane.tri",
+    "DiscreteGeometry.HexArms.pt",
+    "DiscreteGeometry.HexArms.cells",
+    "DiscreteGeometry.HexArms.limitTriangle",
+    "DiscreteGeometry.HexArms.normalizedHull",
+    "DiscreteGeometry.HexArms.halfHexagon"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

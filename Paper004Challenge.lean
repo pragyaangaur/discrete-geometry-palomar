@@ -1,0 +1,99 @@
+module
+
+public import Mathlib
+
+@[expose] public section
+
+noncomputable section
+
+open MeasureTheory Set SimpleGraph Finset Filter
+open scoped Pointwise Topology BigOperators
+
+/-! An explicit three-arm family of 3t+1 connected hexagonal cells has hull area 3t²/2+3t+1 and area deficit t/3 from the sharp maximum. The hulls normalized by t converge in Hausdorff distance to a triangle, and the normalized area approaches 1/6. No affine image of that triangle equals the comparison quadrilateral. -/
+
+namespace Polyhex
+
+abbrev Cell := ℤ × ℤ
+
+def units : Finset Cell := {(1, 0), (-1, 0), (0, 1), (0, -1), (1, -1), (-1, 1)}
+
+lemma neg_mem_units {e : Cell} (h : e ∈ units) : -e ∈ units := by
+  simp only [units, Finset.mem_insert, Finset.mem_singleton] at h ⊢
+  rcases h with h | h | h | h | h | h <;> subst h <;> decide
+
+def hexGraph : SimpleGraph Cell where
+  Adj x y := y - x ∈ units
+  symm := ⟨fun x y (h : y - x ∈ units) => by simpa using neg_mem_units h⟩
+  loopless := ⟨fun x (h : x - x ∈ units) => by
+    simp only [sub_self, units, Finset.mem_insert, Finset.mem_singleton, Prod.ext_iff] at h
+    norm_num at h⟩
+
+def toPlane (c : Cell) : ℝ × ℝ := ((c.1 : ℝ), (c.2 : ℝ))
+
+def hexVertices : Set (ℝ × ℝ) :=
+  {(1/3, 1/3), (-1/3, 2/3), (-2/3, 1/3), (-1/3, -1/3), (1/3, -2/3), (2/3, -1/3)}
+
+def hexagon : Set (ℝ × ℝ) := convexHull ℝ hexVertices
+
+def region (S : Finset Cell) : Set (ℝ × ℝ) := ⋃ c ∈ S, (toPlane c +ᵥ hexagon)
+
+def IsPolyhex (S : Finset Cell) : Prop :=
+  S.Nonempty ∧ (hexGraph.induce (S : Set Cell)).Connected
+
+end Polyhex
+
+namespace HullPlane
+
+def T0 : Set (ℝ × ℝ) := {p | 0 ≤ p.1 ∧ 0 ≤ p.2 ∧ p.1 + p.2 ≤ 1}
+
+def tri (a b c : ℝ × ℝ) : Set (ℝ × ℝ) :=
+  (fun p : ℝ × ℝ => a + p.1 • (b - a) + p.2 • (c - a)) '' T0
+
+end HullPlane
+
+namespace DiscreteGeometry.HexArms
+
+open HullPlane
+def pt (t j : ℕ) : Polyhex.Cell :=
+  if j ≤ t then (j,0)
+  else if j ≤ 2*t then (0,-((j : ℤ)-t))
+  else (-((j : ℤ)-2*t),(j : ℤ)-2*t)
+
+def cells (t : ℕ) : Finset Polyhex.Cell := (range (3*t+1)).image (pt t)
+
+def limitTriangle : Set (ℝ × ℝ) := HullPlane.tri (1,0) (0,-1) (-1,1)
+
+noncomputable def normalizedHull (t : ℕ) : Set (ℝ × ℝ) :=
+  (1/(t : ℝ)) • convexHull ℝ (Polyhex.region (cells t))
+
+def halfHexagon : Set (ℝ × ℝ) := convexHull ℝ {(0,0),(0,1),(1,1),(2,0)}
+theorem cells_polyhex (t : ℕ) : Polyhex.IsPolyhex (cells t) := by
+  sorry
+
+theorem card_cells (t : ℕ) : (cells t).card = 3*t+1 := by
+  sorry
+
+theorem hull_area (t : ℕ) (ht : 0 < t) :
+    volume (convexHull ℝ (Polyhex.region (cells t))) =
+      ENNReal.ofReal (3*(t : ℝ)^2/2+3*t+1) := by
+  sorry
+
+theorem area_deficit (t : ℕ) (ht : 0 < t) :
+    (⌈((cells t).card : ℝ)^2 + 14/3*((cells t).card : ℝ)⌉ : ℝ)/6 -
+      (volume (convexHull ℝ (Polyhex.region (cells t)))).toReal = (t : ℝ)/3 := by
+  sorry
+
+theorem normalized_hull_tendsto :
+    Tendsto (fun t : ℕ => Metric.hausdorffDist (normalizedHull t) limitTriangle) atTop (𝓝 0) := by
+  sorry
+
+theorem normalized_area_tendsto :
+    Tendsto (fun t : ℕ => (volume (convexHull ℝ (Polyhex.region (cells t)))).toReal /
+      ((cells t).card : ℝ)^2) atTop (𝓝 (1/6 : ℝ)) := by
+  sorry
+
+theorem affine_limit_ne_halfHexagon (f : (ℝ × ℝ) →ᵃ[ℝ] (ℝ × ℝ)) :
+    f '' limitTriangle ≠ halfHexagon := by
+  sorry
+
+end DiscreteGeometry.HexArms

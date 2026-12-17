@@ -14,4 +14,6 @@ Standalone statement surfaces and complete Lean developments for principal resul
 
 - [Paper 003 — The leading convex-hull area coefficient for odd regular polygon cells](paper-003/formalization.yaml)
 
+- [Paper 004 — Asymptotically optimal polyhexes with a triangular limit hull](paper-004/formalization.yaml)
+
 Each selected result has independent Mathlib-only Challenge declarations and a Solution linked to the full ported proof. Challenge placeholders are intentional. The papers and formalizations await independent mathematical review.

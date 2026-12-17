@@ -1,0 +1,166 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Asymptotically optimal polyhexes with a triangular limit hull",
+    "description": "An explicit three-arm family of 3t+1 connected hexagonal cells has hull area 3t²/2+3t+1 and area deficit t/3 from the sharp maximum. The hulls normalized by t converge in Hausdorff distance to a triangle, and the normalized area approaches 1/6. No affine image of that triangle equals the comparison quadrilateral.",
+    "authors": [
+      "Pragyaan Gaur"
+    ],
+    "responsible_maintainers": [
+      "Pragyaan Gaur"
+    ],
+    "license": "MIT"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "classification": {
+    "arxiv": [
+      "math.MG",
+      "math.CO"
+    ],
+    "msc2020": [
+      "52C20",
+      "52A38",
+      "05B50"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Asymptotically optimal polyhexes with a triangular limit hull",
+      "authors": [
+        "Pragyaan Gaur"
+      ],
+      "type": "paper",
+      "id": "https://github.com/pragyaangaur/discrete-geometry/blob/0c83dae395c22f03e85eedb2fbdf314782a9fcfd/preprints/even-polygon-limit-shapes/paper.pdf",
+      "location": "Paper 004, Zenodo 10.5281/zenodo.25339315",
+      "relationship": "formalizes",
+      "author_endorsement": "participated"
+    },
+    {
+      "title": "Polyominoes with maximum convex hull: a diploma thesis and beyond",
+      "authors": [
+        "Sascha Kurz"
+      ],
+      "type": "paper",
+      "id": "arXiv:2612.18485",
+      "relationship": "background"
+    }
+  ],
+  "related_formalizations": [],
+  "status": {
+    "scope": "The seven named claims for the explicit family, in axial coordinates with area one per cell. The square-grid cross analogy is separate.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "DiscreteGeometry.HexArms.cells_polyhex",
+        "file": "Paper004Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "paper-004/comparator.json"
+      },
+      {
+        "declaration": "DiscreteGeometry.HexArms.card_cells",
+        "file": "Paper004Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "paper-004/comparator.json"
+      },
+      {
+        "declaration": "DiscreteGeometry.HexArms.hull_area",
+        "file": "Paper004Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "paper-004/comparator.json"
+      },
+      {
+        "declaration": "DiscreteGeometry.HexArms.area_deficit",
+        "file": "Paper004Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "paper-004/comparator.json"
+      },
+      {
+        "declaration": "DiscreteGeometry.HexArms.normalized_hull_tendsto",
+        "file": "Paper004Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "paper-004/comparator.json"
+      },
+      {
+        "declaration": "DiscreteGeometry.HexArms.normalized_area_tendsto",
+        "file": "Paper004Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "paper-004/comparator.json"
+      },
+      {
+        "declaration": "DiscreteGeometry.HexArms.affine_limit_ne_halfHexagon",
+        "file": "Paper004Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "paper-004/comparator.json"
+      }
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [],
+        "framework": "AI-assisted research agents",
+        "tool_setup": "Assisted mathematical arguments, manuscript preparation and Lean proof development in the public collection."
+      },
+      {
+        "method": "agent",
+        "models": [
+          "GPT-6"
+        ],
+        "framework": "Codex",
+        "tool_setup": "Ported proof dependencies to the Lean module system, prepared the independent statement surface and performed verification."
+      }
+    ],
+    "notes": "The author directed the research. Original model versions are not all recorded here. No AI system is an author."
+  },
+  "fidelity": {
+    "divergences": "The seven named claims for the explicit family, in axial coordinates with area one per cell. The square-grid cross analogy is separate."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "notes": "The statement was compared with the manuscript and mechanically checked. Independent human mathematical review is pending."
+  }
+}
