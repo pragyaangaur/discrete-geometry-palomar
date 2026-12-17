@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Paper005Challenge",
+  "solution_module": "Paper005Solution",
+  "theorem_names": [
+    "DiscreteGeometry.PolyhexGap.missing_one_polyhex"
+  ],
+  "definition_names": [
+    "Polyhex.Cell",
+    "Polyhex.units",
+    "Polyhex.hexGraph",
+    "Polyhex.toPlane",
+    "Polyhex.hexVertices",
+    "Polyhex.hexagon",
+    "Polyhex.region",
+    "Polyhex.IsPolyhex",
+    "DiscreteGeometry.PolyhexGap.top"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
