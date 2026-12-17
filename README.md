@@ -8,4 +8,6 @@ Standalone statement surfaces and complete Lean developments for principal resul
 
 - [Paper 006 — Maximum-volume polycubes with one more cell than a simplex](paper-006/formalization.yaml)
 
+- [Paper 002 — A reflex-corner lower bound for square-cell convex hulls](paper-002/formalization.yaml)
+
 Each selected result has independent Mathlib-only Challenge declarations and a Solution linked to the full ported proof. Challenge placeholders are intentional. The papers and formalizations await independent mathematical review.

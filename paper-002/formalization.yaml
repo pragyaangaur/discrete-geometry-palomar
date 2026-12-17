@@ -1,0 +1,111 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "A reflex-corner lower bound for square-cell convex hulls",
+    "description": "For a finite union of n closed lattice unit squares with preconnected complement, the hull area is at least n+r/2, where r counts points incident to three occupied squares. Without the complement hypothesis the bound n+r/4 holds.",
+    "authors": [
+      "Pragyaan Gaur"
+    ],
+    "responsible_maintainers": [
+      "Pragyaan Gaur"
+    ],
+    "license": "MIT"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "classification": {
+    "arxiv": [
+      "math.MG",
+      "math.CO"
+    ],
+    "msc2020": [
+      "52C20",
+      "52A38",
+      "05B50"
+    ]
+  },
+  "sources": [
+    {
+      "title": "A reflex-corner lower bound for square-cell convex hulls",
+      "authors": [
+        "Pragyaan Gaur"
+      ],
+      "type": "paper",
+      "id": "https://github.com/pragyaangaur/discrete-geometry/blob/0c83dae395c22f03e85eedb2fbdf314782a9fcfd/preprints/reflex-corner-bound/paper.pdf",
+      "location": "Paper 002, Zenodo 10.5281/zenodo.25339315",
+      "relationship": "formalizes",
+      "author_endorsement": "participated"
+    },
+    {
+      "title": "Polyominoes with maximum convex hull: a diploma thesis and beyond",
+      "authors": [
+        "Sascha Kurz"
+      ],
+      "type": "paper",
+      "id": "arXiv:2612.18485",
+      "relationship": "background"
+    }
+  ],
+  "related_formalizations": [],
+  "status": {
+    "scope": "The two advertised lower bounds, including the explicit finite reflex-point count. Sharpness examples are discussed in the paper.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "DiscreteGeometry.reflex_bound",
+        "file": "Paper002Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "paper-002/comparator.json"
+      },
+      {
+        "declaration": "DiscreteGeometry.reflex_bound_with_holes",
+        "file": "Paper002Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "paper-002/comparator.json"
+      }
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [],
+        "framework": "AI-assisted research agents",
+        "tool_setup": "Assisted mathematical arguments, manuscript preparation and Lean proof development in the public collection."
+      },
+      {
+        "method": "agent",
+        "models": [
+          "GPT-6"
+        ],
+        "framework": "Codex",
+        "tool_setup": "Ported proof dependencies to the Lean module system, prepared the independent statement surface and performed verification."
+      }
+    ],
+    "notes": "The author directed the research. Original model versions are not all recorded here. No AI system is an author."
+  },
+  "fidelity": {
+    "divergences": "The two advertised lower bounds, including the explicit finite reflex-point count. Sharpness examples are discussed in the paper."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "notes": "The statement was compared with the manuscript and mechanically checked. Independent human mathematical review is pending."
+  }
+}

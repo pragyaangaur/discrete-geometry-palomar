@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Paper002Challenge",
+  "solution_module": "Paper002Solution",
+  "theorem_names": [
+    "DiscreteGeometry.reflex_bound",
+    "DiscreteGeometry.reflex_bound_with_holes"
+  ],
+  "definition_names": [
+    "HullPlane.cell",
+    "HullPlane.region",
+    "DiscreteGeometry.cellsAt",
+    "DiscreteGeometry.cornersOf",
+    "DiscreteGeometry.IsReflexPt",
+    "DiscreteGeometry.reflexPts"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
