@@ -9,7 +9,7 @@ noncomputable section
 open MeasureTheory Set SimpleGraph Finset Filter
 open scoped Pointwise Topology BigOperators
 
-/-! An explicit three-arm family of 3t+1 connected hexagonal cells has hull area 3t²/2+3t+1 and area deficit t/3 from the sharp maximum. The hulls normalized by t converge in Hausdorff distance to a triangle, and the normalized area approaches 1/6. No affine image of that triangle equals the comparison quadrilateral. -/
+/-! For each positive integer t, an explicit three-arm polyhex with n=3t+1 edge-connected cells has convex-hull area 3t²/2+3t+1 in cell-area units. Its area is t/3 below the comparison benchmark ceil(n²+14n/3)/6. After scaling coordinates by 1/t, the hulls converge in Hausdorff distance to a triangle. Separately, the original hull area divided by the square of the cell count tends to 1/6. No affine image of the limit triangle equals the comparison quadrilateral. The selected declarations prove the explicit deficit identity; sharpness of the comparison benchmark is outside the compared statements. -/
 
 namespace Polyhex
 

@@ -1,8 +1,8 @@
 {
   "version": "v0.4",
   "project": {
-    "name": "Asymptotically optimal polyhexes with a triangular limit hull",
-    "description": "An explicit three-arm family of 3t+1 connected hexagonal cells has hull area 3t²/2+3t+1 and area deficit t/3 from the sharp maximum. The hulls normalized by t converge in Hausdorff distance to a triangle, and the normalized area approaches 1/6. No affine image of that triangle equals the comparison quadrilateral.",
+    "name": "A three-arm family of polyhexes with a triangular limit hull",
+    "description": "For each positive integer t, an explicit three-arm polyhex with n=3t+1 edge-connected cells has convex-hull area 3t²/2+3t+1 in cell-area units. Its area is t/3 below the comparison benchmark ceil(n²+14n/3)/6. After scaling coordinates by 1/t, the hulls converge in Hausdorff distance to a triangle. Separately, the original hull area divided by the square of the cell count tends to 1/6. No affine image of the limit triangle equals the comparison quadrilateral. The selected declarations prove the explicit deficit identity; sharpness of the comparison benchmark is outside the compared statements.",
     "authors": [
       "Pragyaan Gaur"
     ],
@@ -49,7 +49,7 @@
   ],
   "related_formalizations": [],
   "status": {
-    "scope": "The seven named claims for the explicit family, in axial coordinates with area one per cell. The square-grid cross analogy is separate.",
+    "scope": "The seven named claims for the explicit family, in axial coordinates with area one per cell. The square-grid cross analogy is separate. The deficit identity compares with an explicit benchmark; the assertion of its sharpness is outside the selected declarations.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -157,7 +157,7 @@
     "notes": "The author directed the research. Original model versions are not all recorded here. No AI system is an author."
   },
   "fidelity": {
-    "divergences": "The seven named claims for the explicit family, in axial coordinates with area one per cell. The square-grid cross analogy is separate."
+    "divergences": "The seven named claims for the explicit family, in axial coordinates with area one per cell. The square-grid cross analogy is separate. The normalized area is original hull area divided by cell count squared, independently of the coordinate dilation used in Hausdorff convergence."
   },
   "review": {
     "status": "agent-reviewed",
