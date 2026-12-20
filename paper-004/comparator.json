@@ -8,7 +8,8 @@
     "DiscreteGeometry.HexArms.area_deficit",
     "DiscreteGeometry.HexArms.normalized_hull_tendsto",
     "DiscreteGeometry.HexArms.normalized_area_tendsto",
-    "DiscreteGeometry.HexArms.affine_limit_ne_halfHexagon"
+    "DiscreteGeometry.HexArms.affine_limit_ne_halfHexagon",
+    "Polyhex.source_conjecture_sharp"
   ],
   "definition_names": [
     "Polyhex.Cell",
