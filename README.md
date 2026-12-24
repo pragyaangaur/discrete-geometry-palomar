@@ -1,6 +1,6 @@
 # Discrete geometry — Palomar formalizations
 
-Standalone statement surfaces and complete Lean developments for principal results in the [discrete geometry collection](https://github.com/pragyaangaur/discrete-geometry). The source manuscripts are archived at [Zenodo](https://doi.org/10.5281/zenodo.25339315). The original Lean source snapshot is pinned at `0c83dae395c22f03e85eedb2fbdf314782a9fcfd`.
+Standalone statement surfaces and complete Lean developments for principal results in the [discrete geometry collection](https://github.com/pragyaangaur/discrete-geometry). The original convex-hull source manuscripts are archived at [Zenodo](https://doi.org/10.5281/zenodo.25339315). The original convex-hull Lean source snapshot is pinned at `0c83dae395c22f03e85eedb2fbdf314782a9fcfd`.
 
 - [Paper 007 — Every intermediate convex-hull area occurs for polyiamonds](paper-007/formalization.yaml)
 
@@ -15,5 +15,7 @@ Standalone statement surfaces and complete Lean developments for principal resul
 - [Paper 003 — The leading convex-hull area coefficient for odd regular polygon cells](paper-003/formalization.yaml)
 
 - [Paper 004 — Asymptotically optimal polyhexes with a triangular limit hull](paper-004/formalization.yaml)
+
+- [FG024 — A large-alphabet extension theorem for rank-one-generated codes](paper-FG024/formalization.yaml) ([manuscript](paper-FG024/paper.pdf))
 
 Each selected result has independent Mathlib-only Challenge declarations and a Solution linked to the full ported proof. Challenge placeholders are intentional. The papers and formalizations await independent mathematical review.
