@@ -7,7 +7,8 @@ project:
     have a simultaneous nonzero evaluation, any linear code map preserving the
     kernel of every codeword extends by composition with an automorphism of V.
     Over a finite field of order q, this holds whenever the number of nonzero
-    row functionals is less than q. This provides a sufficient condition for the
+    row functionals is at most q, or whenever the span of the generating column
+    vectors has dimension less than q, independently of generator count. This provides sufficient conditions for the
     rank-metric extension problem under the normalized row-space condition.
   authors: [Pragyaan Gaur]
   responsible_maintainers: [Pragyaan Gaur]
@@ -21,8 +22,8 @@ sources:
   - title: A large-alphabet extension theorem for rank-one-generated codes
     authors: [Pragyaan Gaur]
     type: paper
-    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/3fb9e6b8f950cd10b224367e3977e894becab75f/paper-FG024/paper.pdf
-    location: Theorems 1 and 2
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG024/paper.pdf
+    location: Theorems 1–4
     relationship: formalizes
     author_endorsement: participated
     note: The manuscript and substantive proof development accompany this submission.
@@ -35,7 +36,7 @@ sources:
     note: Provides the extension question; the sufficient condition in the submission is independently derived.
 related_formalizations: []
 status:
-  scope: Common-evaluation and finite large-alphabet extension for linear maps on the actual rank-one-generated submodule after normalization. The unrestricted extension question remains open in this work.
+  scope: Common-evaluation, generator-count and column-span dimension extension for linear maps on the actual rank-one-generated submodule after normalization. The unrestricted extension question remains open in this work.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -50,6 +51,16 @@ status:
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: paper-FG024/comparator.json
+    - declaration: DiscreteGeometry.RankMetricExtension.extension_field_at_least_generators
+      file: DiscreteGeometry/RankMetricExtension.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG024/comparator.json
+    - declaration: DiscreteGeometry.RankMetricExtension.extension_column_span_dimension
+      file: DiscreteGeometry/RankMetricExtension.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG024/comparator.json
 automation:
   methods:
     - method: agent
@@ -60,9 +71,11 @@ automation:
 fidelity:
   divergences: >-
     The normalized theorem is expressed for linear maps and submodules instead
-    of matrices. The large-field theorem uses an explicit finite family of
-    outer-product generators and the field-cardinality inequality. Choosing a
-    rank-one basis yields the dimension formulation in the manuscript's discussion.
+    of matrices. The generator-count theorems use an explicit finite family of outer-product
+    generators and field-cardinality inequalities. The column-dimension theorem
+    uses the actual linear span of all generating column vectors, allowing an
+    arbitrary family of generators. Choosing a rank-one basis gives the code
+    dimension formulation in the manuscript discussion.
 review:
   status: agent-reviewed
   notes: Independent human mathematical and priority review is pending.
@@ -74,5 +87,13 @@ alignment:
       status: proved
     - source: Theorem 2
       lean: DiscreteGeometry.RankMetricExtension.extension_large_field
+      module: PaperFG024Challenge
+      status: proved
+    - source: Theorem 3
+      lean: DiscreteGeometry.RankMetricExtension.extension_field_at_least_generators
+      module: PaperFG024Challenge
+      status: proved
+    - source: Theorem 4
+      lean: DiscreteGeometry.RankMetricExtension.extension_column_span_dimension
       module: PaperFG024Challenge
       status: proved

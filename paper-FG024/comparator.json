@@ -3,7 +3,9 @@
   "solution_module": "PaperFG024Solution",
   "theorem_names": [
     "DiscreteGeometry.RankMetricExtension.extension_of_common_evaluation",
-    "DiscreteGeometry.RankMetricExtension.extension_large_field"
+    "DiscreteGeometry.RankMetricExtension.extension_large_field",
+    "DiscreteGeometry.RankMetricExtension.extension_field_at_least_generators",
+    "DiscreteGeometry.RankMetricExtension.extension_column_span_dimension"
   ],
   "definition_names": [],
   "permitted_axioms": [
