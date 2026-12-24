@@ -22,7 +22,7 @@ sources:
   - title: A counterexample to the rank-one-generated rank-metric extension property
     authors: [Pragyaan Gaur]
     type: paper
-    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG025/paper.pdf
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/81176c0afc4be1851c4e4e378e397eb6f125d1b7/paper-FG025/paper.pdf
     location: Theorem 1
     relationship: formalizes
     author_endorsement: participated
