@@ -72,3 +72,9 @@ name = "PaperFG002Challenge"
 
 [[lean_lib]]
 name = "PaperFG002Solution"
+
+[[lean_lib]]
+name = "PaperFG026Challenge"
+
+[[lean_lib]]
+name = "PaperFG026Solution"

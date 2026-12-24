@@ -22,4 +22,6 @@ Standalone statement surfaces and complete Lean developments for principal resul
 
 - [FG002 — A direct sharp bound for binary affine avoiders](paper-FG002/formalization.yaml) ([manuscript](paper-FG002/paper.pdf))
 
+- [FG026 — The complete low-cardinality spectrum of binary affine avoiders](paper-FG026/formalization.yaml) ([manuscript](paper-FG026/paper.pdf))
+
 Each selected result has independent Mathlib-only Challenge declarations and a Solution linked to the full ported proof. Challenge placeholders are intentional. The papers and formalizations await independent mathematical review.

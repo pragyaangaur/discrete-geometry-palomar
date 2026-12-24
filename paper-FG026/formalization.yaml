@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: The complete low-cardinality spectrum of binary affine avoiders
+  description: >-
+    Let 2 ≤ k ≤ n and r = 2^(n-k). A point set in a binary affine n-space
+    is a [k,1]-avoider if no affine k-flat meets it in exactly one point.
+    For every integer 0 < m < 4r, such an avoider of size m exists if and only
+    if m = 4r - 2^j for some integer 0 ≤ j ≤ n-k+1. An induction using
+    the least hyperplane side and the arithmetic of two crossed cuts proves
+    the new exclusion theorem; an exact incidence count over the binary dual
+    excludes the remaining balanced case. Nested affine-flat differences
+    give the witnesses for the entire spectrum.
+  authors: [Pragyaan Gaur]
+  responsible_maintainers: [Pragyaan Gaur]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO, math.MG]
+  msc2020: [51E21, 05B25]
+sources:
+  - title: The complete low-cardinality spectrum of binary affine avoiders
+    authors: [Pragyaan Gaur]
+    type: paper
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG026/paper.pdf
+    location: Theorem 1
+    relationship: formalizes
+    author_endorsement: participated
+    note: The accompanying manuscript provides the independent proof of the full low-spectrum conjecture posed in Sascha Kurz's supplied December 2026 research supplement, with attribution. The independent exhaustive small-dimensional check accompanies the submission.
+  - title: Code-based [3,1]-avoiders in finite affine spaces AG(n,2)
+    authors: [Benedek Kovács]
+    type: paper
+    id: arXiv:2505.24072
+    relationship: background
+    note: Background on affine-flat intersection avoidance constructions.
+related_formalizations: []
+status:
+  scope: Exact necessary and sufficient size condition below four times r for all binary finite dimensions and k ≥ 2. Classification of individual sets at each cardinality is a separate question.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DiscreteGeometry.AffineAvoiders.low_spectrum
+      file: DiscreteGeometry/AffineLowSpectrum.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG026/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: Developed and verified the general mathematical induction, arithmetic and combinatorial counting lemmas, full Lean proof, manuscript and exhaustive small-case verifier.
+    - method: agent
+      models: []
+      framework: AI-assisted research agents
+      tool_setup: Developed the prior verified affine avoider lower bound and nested-flat difference construction used as dependencies.
+  notes: The author selected and directed the research. No AI system is credited as an author.
+fidelity:
+  divergences: >-
+    The ambient type is any finite binary vector space. The avoider definition
+    is point-based, requiring that a k-dimensional affine direction through
+    any point of the set contain a second point of the translate. Its exact
+    equivalence to the one-point-intersection definition is proved in the
+    shared formal development. Both directions of the size equivalence are
+    stated in the Challenge and fully proved in the Solution.
+review:
+  status: agent-reviewed
+  notes: Independent human mathematical and priority review pending.
+alignment:
+  statements:
+    - source: Theorem 1
+      lean: DiscreteGeometry.AffineAvoiders.low_spectrum
+      module: PaperFG026Challenge
+      status: proved

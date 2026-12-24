@@ -1,0 +1,17 @@
+{
+  "challenge_module": "PaperFG026Challenge",
+  "solution_module": "PaperFG026Solution",
+  "theorem_names": [
+    "DiscreteGeometry.AffineAvoiders.low_spectrum"
+  ],
+  "definition_names": [
+    "DiscreteGeometry.AffineAvoiders.F",
+    "DiscreteGeometry.AffineAvoiders.IsAvoider"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

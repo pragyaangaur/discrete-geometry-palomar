@@ -1,0 +1,83 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.8in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{The complete low-cardinality spectrum of binary affine avoiders}
+\author{Pragyaan Gaur}
+\begin{document}
+\begin{abstract}
+A subset of a binary affine $n$-space is a $[k,1]$-avoider if every affine $k$-flat meets it in zero or at least two points. Put $r=2^{n-k}$. We prove that for every $2\le k\le n$, the nonzero avoider cardinalities below $4r$ are exactly $4r-2^j$ with $0\le j\le n-k+1$. The necessary condition follows by induction from the arithmetic of two intersecting hyperplane cuts and a final incidence count. Nested affine-flat differences give sufficiency. The full theorem is verified in Lean.
+\end{abstract}
+\maketitle
+
+\begin{theorem}\label{thm:spectrum}
+Let $2\le k\le n$ and $0<m<4\cdot2^{n-k}$. A binary $[k,1]$-avoider of cardinality $m$ in $\mathrm{AG}(n,2)$ exists if and only if
+\[
+ m=4\cdot2^{n-k}-2^j\qquad(0\le j\le n-k+1).
+\]
+\end{theorem}
+This settles the low-cardinality spectrum question in Contribution 08 of Kurz's December 2026 research supplement \cite{kurz}, which establishes the first two strict gaps and conjectures the complete list below $4r$. The general investigation of unavoidable affine-flat intersections is due to Kov\'acs and Nagy \cite{kn}; constructions for larger dimensions were studied by Kov\'acs \cite{k}. We use the known first lower bound and strict gap (Theorem 08.1 of the supplement, independently proved in \cite{gaur}).
+
+\section{Necessary condition}
+We induct on $n$, allowing $1\le k\le n$ in the necessary condition. Let $S$ be a nonempty avoider of size $m<4r$, where $r=2^{n-k}$, and write $D=4r-m>0$. The goal is that $D$ is a power of two. If $m<3r$, the first strict gap gives $m=2r$ and $D=2r$. Thus we may assume $3r\le m<4r$.
+
+If $k=1$, the only nonempty avoider is the whole space, whose size is $2r$, contrary to $m\ge3r$. If $n-k\le 1$, then $1\le D\le r\le 2$, so the claim is immediate. Hence $2\le k\le n-2$. Assume for a contradiction that $D$ is not a power of two.
+
+If $S$ is contained in an affine hyperplane, view it inside that hyperplane as a $[k-1,1]$-avoider: a $(k-1)$-flat there extends outside to a $k$-flat without meeting any additional points of $S$. The parameter $r$ is unchanged, and induction gives the result. Thus every nonzero linear functional has two nonempty sides in $S$.
+
+Choose a nonzero linear functional $f$ and a side $B$ of $S$ of minimum size $a$ over all hyperplane sides. Write $C=S\setminus B$ and $b=|C|$. Since $a\le b$ and $a+b=m<4r$, we have $a<2r$. The set $B$ is an avoider inside its $(n-1)$-dimensional hyperplane. The induction hypothesis with parameter $r/2$ gives
+\[
+ a=2r-P,\qquad P\text{ a power of two},\quad b=2r-D+P.
+\]
+
+\subsection{The crossed cuts}
+Let $g$ be any functional different from $0$ and $f$. Its two cuts of $B$ have sizes $x$ and $a-x$, where $x\le a/2$. The matching and opposite cuts of $C$ have sizes $y_0,y_1$, with $y_0+y_1=b$. The two crossed sides of $S$, of the functionals $g$ and $g+f$, have sizes
+\[
+ s_0=x+y_0,\qquad s_1=x+y_1.
+\]
+Each is at least $a$ by the minimality of $B$.
+
+Because $x\le a/2<r$, it is either zero or the size of a nonempty avoider in an $(n-2)$-dimensional affine subspace with parameter $r/4$. Induction gives $x=r-Q$ where $Q$ is a power of two. The same formula holds with $Q=r$ if $x=0$.
+
+Suppose the cut of $B$ is unequal, so that $2x<a$. Then $2Q>P$, and the spacing between powers of two implies $Q\ge P$. From $s_0+s_1=2x+b\ge2a$ we obtain
+\[
+ 2Q+D\le3P.
+\]
+Since $D>0$, the alternative $Q\ge2P$ is impossible, so $Q=P$. In particular, $D\le P$ and
+\[
+ s_0+s_1=4r-D-P.
+\]
+Both $s_i$ must be below $2r$: if one were at least $2r$, the other would be less than $2r-P=a$. Both are positive, so induction on the $(n-1)$-dimensional sides gives $s_i=2r-p_i$ with $p_i$ powers of two. The inequalities $s_i\ge a$ give $p_i\le P$, and their sum satisfies
+\[
+ p_0+p_1=P+D>P.
+\]
+Two powers of two each strictly below $P$ would each be at most $P/2$. Therefore one of $p_0,p_1$ equals $P$, and the other equals $D$. This contradicts the assumption on $D$.
+
+Thus every functional $g\notin\{0,f\}$ bisects $B$.
+
+\subsection{The final incidence count}
+Fix a point $w\in B$. Count ordered pairs $(g,y)$ where $g$ is a linear functional on the ambient vector space, $y\in B$, and $g(y)=g(w)$. There are $2^n$ binary linear functionals. For $y=w$ all of them qualify, and for $y\ne w$ exactly half of them qualify (evaluation at $y-w$ is a nonzero linear functional on the dual). The count is consequently
+\[
+ 2^n+(a-1)2^{n-1}.
+\]
+For $g=0$ or $g=f$ all members of $B$ qualify, while every other $g$ contributes exactly $a/2$ by the crossed-cut argument. Equating the counts gives
+\[
+ 2^n+(a-1)2^{n-1}=2a+(2^n-2)a/2,
+ \qquad a=2^{n-1}.
+\]
+But $a<2r\le2^{n-1}$ for $k\ge2$, a contradiction. Thus $D$ is a power of two. The lower bound $m\ge2r$ gives $D\le2r=2^{n-k+1}$, establishing the claimed range of exponents.
+
+\section{Attainment}
+For $2\le k\le n$, choose an $(n-k+2)$-flat $E$ and a nested $j$-flat $F\subseteq E$ with $0\le j\le n-k+1$. Put $S=E\setminus F$; its size is $4r-2^j$. Every affine $k$-flat through a point $x\in S$ intersects $E$ in an affine subspace of dimension at least two. A 2-flat through $x$ in this intersection cannot have its other three points in $F$, since their binary sum is $x$ and $F$ is affine. Therefore the original $k$-flat meets at least two points of $S$. This proves sufficiency.
+
+\section{Verification and provenance}
+Lean verifies the universal statement \texttt{low\_spectrum} for actual arbitrary finite vector spaces over $\mathbb Z/2\mathbb Z$. Its proof includes the power-of-two spacing lemma, the arithmetic of the crossed cuts, the exact dual-functional incidence count, and the actual nested affine restrictions. It imports the previously verified first gap and difference construction. No external classification or computation is used for the new exclusion theorem. The accompanying independent program enumerates every subset and every affine flat for $2\le k\le n\le4$ and reproduces the complete asserted spectrum below $4r$.
+
+The proof gives an independent resolution of the conjecture in the supplied supplement; independent mathematical and literature-priority review remain pending. It determines the cardinalities, leaving the full classification of all avoiders at each cardinality as a separate question.
+
+\begin{thebibliography}{4}
+\bibitem{kn} B. Kov\'acs and Z. L. Nagy, Avoiding intersections of given size in finite affine spaces AG$(n,2)$, \emph{J. Combin. Theory Ser. A} 209 (2025), 105959.
+\bibitem{k} B. Kov\'acs, Code-based $[3,1]$-avoiders in finite affine spaces AG$(n,2)$, \emph{Linear Algebra Appl.} 751 (2026), 1--17. arXiv:2505.24072.
+\bibitem{gaur} P. Gaur, A direct sharp bound for binary affine avoiders, research manuscript FG002, 2026.
+\bibitem{kurz} S. Kurz (prompted; iteratively refined with ChatGPT Pro), \emph{Forty-Two Problems in Finite Geometry and Codes}, supplied research supplement, 23 December 2026, Contribution 08, pp. 45--47.
+\end{thebibliography}
+\end{document}
