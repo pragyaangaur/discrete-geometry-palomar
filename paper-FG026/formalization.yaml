@@ -22,7 +22,7 @@ sources:
   - title: The complete low-cardinality spectrum of binary affine avoiders
     authors: [Pragyaan Gaur]
     type: paper
-    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG026/paper.pdf
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/0c9cbef1438c5a7576f4d020f53e801dc3f4d334/paper-FG026/paper.pdf
     location: Theorem 1
     relationship: formalizes
     author_endorsement: participated
