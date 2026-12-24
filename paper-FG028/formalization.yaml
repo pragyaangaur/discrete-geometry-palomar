@@ -18,7 +18,7 @@ sources:
   - title: Nine disjoint trace-type blocking sets in the projective plane of order 27
     authors: [Pragyaan Gaur]
     type: paper
-    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG028/paper.pdf
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/504a9e5448d5d81c77307fb41729017b004fe615/paper-FG028/paper.pdf
     location: Theorem 1
     relationship: formalizes
     author_endorsement: participated
