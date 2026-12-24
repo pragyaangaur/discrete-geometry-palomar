@@ -21,7 +21,7 @@ sources:
   - title: A large-alphabet extension theorem for rank-one-generated codes
     authors: [Pragyaan Gaur]
     type: paper
-    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG024/paper.pdf
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/3fb9e6b8f950cd10b224367e3977e894becab75f/paper-FG024/paper.pdf
     location: Theorems 1 and 2
     relationship: formalizes
     author_endorsement: participated
