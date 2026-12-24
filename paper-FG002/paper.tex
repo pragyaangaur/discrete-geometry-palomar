@@ -1,0 +1,104 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A direct sharp bound for binary affine avoiders}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}
+For $1\leq k\leq n$, we give a direct proof that the minimum positive cardinality of a subset of $\mathbb F_2^n$ avoiding one-point intersections with all affine $k$-flats is $2^{n-k+1}$. A greedy construction of a subspace disjoint from the translated set outside zero proves the lower bound, and a dimension argument gives sharpness. We characterize all minimum-cardinality avoiders as affine flats and give a simpler paired-hyperplane proof of the strict gap below the next cardinality $3\cdot 2^{n-k}$. All the arguments are formalized in Lean. The bound appears in Contribution 08 of the December 2026 research supplement prompted by Sascha Kurz.
+\end{abstract}
+\maketitle
+
+\section{Statement and context}
+Let $V$ be an $n$-dimensional binary vector space. Call a finite point set $S\subseteq V$ a $[k,1]$-avoider if $|S\cap(c+W)|\ne 1$ for every $c\in V$ and every $k$-dimensional linear subspace $W\leq V$. Equivalently, for every $x\in S$ and every such $W$, there is $y\in S\setminus\{x\}$ with $y-x\in W$. Indeed, the equivalence follows by choosing $x$ as the center whenever a translate intersects $S$ at a point.
+
+The first positive size of these avoiders is one of the questions in Contribution 08 of the supplied research supplement \cite{KurzSupplement}. The lower bound is part (a) of its Theorem 08.1. We give a direct proof by extending a subspace one dimension at a time. We prove the equality case directly and then derive the full strict gap by comparing two paired hyperplane cuts, without a global double count of functionals.
+
+\begin{theorem}\label{thm:main}
+Suppose $1\leq k\leq n$. Then
+\[
+\min\{|S|:S\ne\varnothing,\ S\subseteq V\text{ is a }[k,1]\text{-avoider}\}=2^{n-k+1}.
+\]
+\end{theorem}
+
+\section{Proof of the lower bound}
+\begin{lemma}\label{lem:extend}
+Fix $x\in S$. Let $W$ be a linear subspace with $(S-x)\cap W=\{0\}$. If $|S|\,|W|<|V|$, then there is a subspace $W'$ of dimension $\dim W+1$ with $(S-x)\cap W'=\{0\}$.
+\end{lemma}
+\begin{proof}
+Consider the forbidden set
+\[
+ B=\{s-x-w:s\in S,\ w\in W\}.
+\]
+Its cardinality is at most $|S|\,|W|$, since it is an image of $S\times W$. Hence some $v\in V$ is outside $B$. In particular $v\notin W$, because $x\in S$ and $W$ is closed under negation. Set $W'=W+\langle v\rangle$. Since the field is binary, $W'=W\cup(v+W)$ and has dimension $\dim W+1$. By the choice of $v$, no point of $S-x$ belongs to $v+W$. Its intersection with $W$ is $\{0\}$ by assumption, which proves the claim.
+\end{proof}
+
+To prove Theorem \ref{thm:main}, assume $0<|S|<2^{n-k+1}$ and choose $x\in S$. Beginning with $W=\{0\}$, apply Lemma \ref{lem:extend} repeatedly. At a stage of dimension $i<k$,
+\[
+ |S|2^i<2^{n-k+1+i}\leq 2^n=|V|,
+\]
+so the extension is possible. At dimension $k$ it yields $(S-x)\cap W=\{0\}$, equivalently $S\cap(x+W)=\{x\}$. Therefore $S$ is not an avoider.
+
+\section{Sharpness}
+Choose a linear subspace $U\leq V$ of dimension $n-k+1$ and put $S=U$. For any $k$-dimensional $W\leq V$, the dimension formula implies
+\[
+ \dim(U\cap W)\geq(n-k+1)+k-n=1.
+\]
+For each $x\in U$, choose a nonzero $v\in U\cap W$. Then $x+v\in U\cap(x+W)$ differs from $x$. Thus $U$ is a $[k,1]$-avoider and has $2^{n-k+1}$ points. This proves sharpness.
+
+\section{Characterization at the minimum}
+\begin{theorem}
+Every $[k,1]$-avoider of cardinality $2^{n-k+1}$ is an affine flat of dimension $n-k+1$.
+\end{theorem}
+\begin{proof}
+For $k=1$, the cardinality is $|V|$, so the statement is immediate. Assume $k\ge2$ and fix $x\in S$. If $W$ has dimension $k-1$ and $(S-x)\cap W=\{0\}$, every coset of $W$ contains a point of $S-x$. Otherwise, adjoining a representative of an empty coset gives a $k$-dimensional subspace isolating $x$, contradicting the avoider property. There are exactly $2^{n-k+1}=|S|$ cosets, so the quotient map on $S-x$ is injective.
+
+Suppose some $a,b\in S$ have $x+a-b\notin S$. Then $v=a-b\ne0$ and the line $\langle v\rangle$ isolates $x$. Starting from this line, Lemma \ref{lem:extend} extends it to a $(k-1)$-dimensional subspace $W$ still isolating $x$, since at every intermediate dimension $i\le k-2$ we have $|S|2^i\le2^{n-1}<|V|$. But $a-x$ and $b-x$ are different points with the same image in $V/W$, contradicting injectivity. Hence $x+a-b\in S$ for every $x,a,b\in S$.
+
+Fixing $x$ now shows that $S-x$ is closed under addition and contains zero. Over $\mathbb F_2$ it is a linear subspace. Its cardinality determines the dimension, as required.
+\end{proof}
+
+\section{The strict gap and the second size}
+\begin{theorem}\label{thm:gap}
+For $1\le k\le n$ put $r=2^{n-k}$. A nonempty $[k,1]$-avoider with fewer than $3r$ points is an affine $(n-k+1)$-flat. For $2\le k\le n$ the two smallest nonzero sizes are $2r$ and $3r$.
+\end{theorem}
+\begin{proof}
+Induct on the ambient dimension $n$, proving the cardinality statement $|S|=2r$ in each case. The flat statement then follows from the preceding theorem. For $k=1$ the lower bound forces $S=V$, and for $k=n$ the lower bound and $|S|<3$ force $|S|=2$.
+
+Assume $2\le k<n$. If $S$ is contained in an affine hyperplane $H$, it is a $[k-1,1]$-avoider within $H$: every $(k-1)$-flat in $H$ can be extended to a $k$-flat by one direction outside $H$, without gaining any points of $S$. As $(n-1)-(k-1)=n-k$, the induction hypothesis gives $|S|=2r$.
+
+Otherwise $S$ meets both sides of every nonzero linear functional. Each side is a nonempty $[k,1]$-avoider within its own affine hyperplane, hence has at least $r$ points. Choose a nonzero $f$ and its smaller side $B$ in $S$. Since $|B|\le |S|/2<3r/2$, induction gives $|B|=r$. The minimum classification identifies $B=b+W$ with $\dim W=n-k$. Necessarily $W\le\ker f$.
+
+Write $A=S\setminus B$ and $m=|S|<3r$. Since $k\ge 2$, the hyperplane $\ker f$ properly contains $W$. Choose $z\in\ker f\setminus W$ and a functional $g$ vanishing on $W$ with $g(z)=1$. Both $g$ and $g+f$ are nonzero and vanish on $W$.
+
+For any nonzero $p$ vanishing on $W$ set
+\[
+ N_p=|\{a\in A:p(a)=p(b)\}|.
+\]
+The side of $p$ containing $B$ has $r+N_p$ points of $S$, while the other has at least $r$. Thus $N_p\le m-2r$. Now every $a\in A$ satisfies $f(a)\ne f(b)$. Over the binary field, the two equalities $g(a)=g(b)$ and $(g+f)(a)=(g+f)(b)$ are complementary. Therefore
+\[
+ m-r=|A|=N_g+N_{g+f}\le2(m-2r),
+\]
+forcing $m\ge3r$, a contradiction. This proves the strict gap.
+
+Finally, if $k\ge2$, let $E$ be an $(n-k+2)$-dimensional subspace and let $F\le E$ have dimension $n-k$. Then $|E\setminus F|=4r-r=3r$. For any $k$-flat through a point $x\in E\setminus F$, its direction intersects $E$ in dimension at least two. Among the four points of a 2-flat through $x$ in this intersection, the three other points cannot all lie in $F$ since their binary sum is $x$. Hence at least one more point is in $E\setminus F$. This gives attainment of the second size, and the strict gap proves it is second.
+\end{proof}
+
+\section{Lean verification and scope}
+The model uses an arbitrary finite vector space over \texttt{ZMod 2}. It defines a finite set of points in an affine translate by filtering with membership in its linear direction subspace. The theorem \texttt{isAvoider\_iff\_slice\_card\_ne\_one} establishes equivalence with the point-based condition. The principal proofs in namespace \texttt{FiniteGeometry.AffineAvoiders} are
+\begin{center}
+\texttt{card\_lower\_bound}\\
+\texttt{exists\_min\_card\_avoider}\\
+\texttt{minimum\_is\_affine\_flat},\\
+\texttt{strict\_gap\_is\_flat},\\
+\texttt{second\_avoider\_size}.
+\end{center}
+The first proves the lower bound for every nonempty avoider, and the second constructs an avoider of the claimed cardinality for every $1\leq k\leq n$. The third proves the affine-flat classification at equality, using quotient cardinality and greedy extension. The strict-gap and second-size declarations prove the full scope of Theorem 08.1, using actual hyperplane fibers and their binary functional cuts. All use the actual linear subspace dimension and binary field operations. The supplementary proof and its formal verification were developed with AI assistance. The mathematical claim is credited to the supplied supplement; the direct proof is provided here for independently checkable verification, with no claim of literature priority. Classification of all avoiders at cardinality $3\cdot 2^{n-k}$ remains a separate target.
+
+\begin{thebibliography}{1}
+\bibitem{KurzSupplement} S. Kurz (prompted; iteratively refined with ChatGPT Pro), \emph{Forty-Two Problems in Finite Geometry and Codes}, internal research working supplement, 23 December 2026, Contribution 08, pp.~45--47.
+\end{thebibliography}
+\end{document}

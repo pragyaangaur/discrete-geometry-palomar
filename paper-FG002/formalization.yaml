@@ -1,0 +1,104 @@
+version: v0.4
+project:
+  name: A direct sharp bound for binary affine avoiders
+  description: >-
+    In an n-dimensional binary affine space, call a point set an avoider if no
+    affine k-flat meets it in exactly one point. For 1 ≤ k ≤ n, the minimum
+    nonempty cardinality is 2^(n-k+1), and every nonempty avoider of size below
+    3·2^(n-k) is an affine (n-k+1)-flat. For k ≥ 2, the second smallest positive
+    cardinality is exactly 3·2^(n-k). These source-reported mathematical
+    statements are given independent greedy, dimension, quotient and paired
+    hyperplane proofs in Lean. The theorem is credited to Contribution 08 of
+    Sascha Kurz's supplied December 2026 research supplement.
+  authors: [Pragyaan Gaur]
+  responsible_maintainers: [Pragyaan Gaur]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO, math.MG]
+  msc2020: [51E20, 05B25]
+sources:
+  - title: A direct sharp bound for binary affine avoiders
+    authors: [Pragyaan Gaur]
+    type: paper
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG002/paper.pdf
+    location: Theorems 1, 3 and 4
+    relationship: formalizes
+    author_endorsement: participated
+    note: The manuscript credits the mathematical theorem to Sascha Kurz's supplied unpublished supplement and contains independent formalized proofs. No literature priority is claimed for the theorem.
+related_formalizations: []
+status:
+  scope: Entire first and second positive size result in actual binary vector spaces, including all avoiders strictly below the second size. Classification at the second size is outside the theorem's scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DiscreteGeometry.AffineAvoiders.card_lower_bound
+      file: DiscreteGeometry/AffineAvoiders.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG002/comparator.json
+    - declaration: DiscreteGeometry.AffineAvoiders.exists_min_card_avoider
+      file: DiscreteGeometry/AffineAvoiders.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG002/comparator.json
+    - declaration: DiscreteGeometry.AffineAvoiders.minimum_is_affine_flat
+      file: DiscreteGeometry/AffineMinimumClassification.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG002/comparator.json
+    - declaration: DiscreteGeometry.AffineAvoiders.strict_gap_is_flat
+      file: DiscreteGeometry/AffineStrictGap.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG002/comparator.json
+    - declaration: DiscreteGeometry.AffineAvoiders.second_avoider_size
+      file: DiscreteGeometry/AffineStrictGap.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG002/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: Developed and checked the independent paired-hyperplane argument, formalized the strict gap and second size, ported the full dependent Lean development and revised the manuscript.
+    - method: agent
+      models: []
+      framework: AI-assisted research agents
+      tool_setup: Developed prior lower-bound, attainment and minimum-classification proofs and the nested-flat-difference construction.
+  notes: The author selected and directed the research. The mathematical theorem is source-reported. No AI system is credited as an author.
+fidelity:
+  divergences: >-
+    A point-based avoider predicate states that every k-dimensional linear
+    direction at each point of the finite set contains a second point of the
+    corresponding affine translate. The full development proves equivalence
+    to intersection cardinality different from one. The ambient type is any
+    finite binary vector space rather than a fixed coordinate representation.
+review:
+  status: agent-reviewed
+  notes: Source statement compared with the mathematical manuscript; independent human review pending.
+alignment:
+  statements:
+    - source: Theorem 1
+      lean: DiscreteGeometry.AffineAvoiders.card_lower_bound
+      module: PaperFG002Challenge
+      status: proved
+    - source: Theorem 1
+      lean: DiscreteGeometry.AffineAvoiders.exists_min_card_avoider
+      module: PaperFG002Challenge
+      status: proved
+    - source: Theorem 3
+      lean: DiscreteGeometry.AffineAvoiders.minimum_is_affine_flat
+      module: PaperFG002Challenge
+      status: proved
+    - source: Theorem 4
+      lean: DiscreteGeometry.AffineAvoiders.strict_gap_is_flat
+      module: PaperFG002Challenge
+      status: proved
+    - source: Theorem 4
+      lean: DiscreteGeometry.AffineAvoiders.second_avoider_size
+      module: PaperFG002Challenge
+      status: proved

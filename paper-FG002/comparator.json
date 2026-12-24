@@ -1,0 +1,21 @@
+{
+  "challenge_module": "PaperFG002Challenge",
+  "solution_module": "PaperFG002Solution",
+  "theorem_names": [
+    "DiscreteGeometry.AffineAvoiders.card_lower_bound",
+    "DiscreteGeometry.AffineAvoiders.exists_min_card_avoider",
+    "DiscreteGeometry.AffineAvoiders.minimum_is_affine_flat",
+    "DiscreteGeometry.AffineAvoiders.strict_gap_is_flat",
+    "DiscreteGeometry.AffineAvoiders.second_avoider_size"
+  ],
+  "definition_names": [
+    "DiscreteGeometry.AffineAvoiders.F",
+    "DiscreteGeometry.AffineAvoiders.IsAvoider"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

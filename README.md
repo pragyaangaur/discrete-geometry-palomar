@@ -20,4 +20,6 @@ Standalone statement surfaces and complete Lean developments for principal resul
 
 - [FG025 — A counterexample to the rank-one-generated rank-metric extension property](paper-FG025/formalization.yaml) ([manuscript](paper-FG025/paper.pdf))
 
+- [FG002 — A direct sharp bound for binary affine avoiders](paper-FG002/formalization.yaml) ([manuscript](paper-FG002/paper.pdf))
+
 Each selected result has independent Mathlib-only Challenge declarations and a Solution linked to the full ported proof. Challenge placeholders are intentional. The papers and formalizations await independent mathematical review.
