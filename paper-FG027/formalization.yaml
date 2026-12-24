@@ -1,0 +1,76 @@
+version: v0.4
+project:
+  name: Sharpness of kernel-preserving extension bounds for rank-one-generated codes
+  description: >-
+    For every finite field K of order q > 2, a q-by-2 rank-one-generated code
+    of dimension q+1 with q+1 generators and q-dimensional column span admits
+    a linear automorphism preserving every codeword kernel and rank but
+    admitting no invertible two-sided extension. The example explicitly fails
+    image preservation. It shows that the sufficient generator-count and
+    column-span-dimension conditions for kernel-preserving left extensions
+    cannot be increased, when kernel preservation alone is assumed.
+  authors: [Pragyaan Gaur]
+  responsible_maintainers: [Pragyaan Gaur]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO, cs.IT]
+  msc2020: [94B05, 15A04]
+sources:
+  - title: Sharpness of kernel-preserving extension bounds for rank-one-generated codes
+    authors: [Pragyaan Gaur]
+    type: paper
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG027/paper.pdf
+    location: Theorem 1 and image-space discussion
+    relationship: formalizes
+    author_endorsement: participated
+  - title: A large-alphabet extension theorem for rank-one-generated codes
+    authors: [Pragyaan Gaur]
+    type: paper
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/1920999e3e345e9bddc4a67dacd0cc0a66fc5a45/paper-FG024/paper.pdf
+    relationship: background
+    note: Establishes the two sufficient one-sided extension conditions whose exact boundary is addressed here.
+  - title: MacWilliams' Extension Theorem for rank-metric codes
+    authors: [Elisa Gorla, Flavio Salizzoni]
+    type: paper
+    id: arXiv:2304.13341
+    location: Theorem 1.3 and Question 2.10
+    relationship: background
+    note: The ambient linear rank-isometry classification identifies the excluded rectangular extension form. The source question requires both prescribed row and column space conditions; this theorem concerns kernel preservation alone.
+related_formalizations: []
+status:
+  scope: Exact code and generating column-span dimensions, actual rank-one-generated code and automorphism, kernel and rank preservation on every codeword, explicit failure of image preservation, and exclusion of any invertible two-sided factors for all finite fields of order greater than two.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DiscreteGeometry.RankMetricSharp.sharp_kernel_only
+      file: DiscreteGeometry/RankMetricSharp.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG027/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: Independently derived the construction and boundary obstruction, verified the full Lean proof and manuscript, and prepared the statement surface.
+  notes: The author selected and directed the research. No AI system is credited as an author.
+fidelity:
+  divergences: >-
+    Matrices are represented by actual linear maps from K × K to K → K.
+    The generating family has index type Option K, hence q+1 members.
+    The existential statement uses an actual automorphism of the code,
+    kernel equality, rank equality, image inequality for at least one codeword,
+    and nonexistence of arbitrary invertible left and right factors. The
+    classical rectangular ambient rank-isometry classification is cited.
+review:
+  status: agent-reviewed
+  notes: Independent human mathematical and literature-priority review pending.
+alignment:
+  statements:
+    - source: Theorem 1 and image-space discussion
+      lean: DiscreteGeometry.RankMetricSharp.sharp_kernel_only
+      module: PaperFG027Challenge
+      status: proved

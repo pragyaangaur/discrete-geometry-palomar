@@ -1,0 +1,17 @@
+{
+  "challenge_module": "PaperFG027Challenge",
+  "solution_module": "PaperFG027Solution",
+  "theorem_names": [
+    "DiscreteGeometry.RankMetricSharp.sharp_kernel_only"
+  ],
+  "definition_names": [
+    "DiscreteGeometry.RankMetricSharp.Domain",
+    "DiscreteGeometry.RankMetricSharp.Target"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
