@@ -1,0 +1,22 @@
+{
+  "challenge_module": "PaperFG025Challenge",
+  "solution_module": "PaperFG025Solution",
+  "theorem_names": [
+    "DiscreteGeometry.RankMetricCounterexample.exists_rank_metric_counterexample"
+  ],
+  "definition_names": [
+    "DiscreteGeometry.RankMetricCounterexample.I",
+    "DiscreteGeometry.RankMetricCounterexample.Space",
+    "DiscreteGeometry.RankMetricCounterexample.e",
+    "DiscreteGeometry.RankMetricCounterexample.t",
+    "DiscreteGeometry.RankMetricCounterexample.coord",
+    "DiscreteGeometry.RankMetricCounterexample.basisVector",
+    "DiscreteGeometry.RankMetricCounterexample.basisCoord"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

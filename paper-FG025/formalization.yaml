@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: A counterexample to the rank-one-generated rank-metric extension property
+  description: >-
+    For every finite field K of order q > 2, there is a 2(q+1)-dimensional
+    rank-one-generated code of (q+2)-by-(q+2) matrices with an invertible linear
+    code map preserving the kernel and image of every element and hence the
+    row space, column space, and rank. There are no fixed invertible left and
+    right factors extending this map, including the alternative with matrix
+    transpose. The construction answers Question 2.10 of Gorla and Salizzoni
+    negatively for all nonbinary finite fields by excluding both forms in the
+    classical classification of ambient linear rank isometries.
+  authors: [Pragyaan Gaur]
+  responsible_maintainers: [Pragyaan Gaur]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO, cs.IT]
+  msc2020: [94B05, 15A04]
+sources:
+  - title: A counterexample to the rank-one-generated rank-metric extension property
+    authors: [Pragyaan Gaur]
+    type: paper
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG025/paper.pdf
+    location: Theorem 1
+    relationship: formalizes
+    author_endorsement: participated
+    note: The manuscript, proof, and independent exhaustive ternary check accompany the submission.
+  - title: MacWilliams' Extension Theorem for rank-metric codes
+    authors: [Elisa Gorla, Flavio Salizzoni]
+    type: paper
+    id: arXiv:2304.13341
+    location: Question 2.10 and Theorem 1.3
+    relationship: background
+    note: Poses the question and records the classification used to interpret the two excluded extension forms.
+related_formalizations: []
+status:
+  scope: Actual rank-one code submodule; all kernels, images, and ranks; exact code and ambient dimensions; matrix transpose in the coordinate basis; both extension exclusions. The classical classification of ambient linear rank isometries is cited in the manuscript and its two forms are excluded explicitly in Lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DiscreteGeometry.RankMetricCounterexample.exists_rank_metric_counterexample
+      file: DiscreteGeometry/RankMetricCounterexample.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG025/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: Developed and checked the field-uniform mathematical construction, codeword evaluation separation, nonextendibility arguments, Lean proof, manuscript, and independent ternary Gaussian-elimination verifier.
+  notes: The author selected and directed the research. No AI system is credited as an author.
+fidelity:
+  divergences: >-
+    The coordinate space is (Option K → K) × K, with the q+1 coordinates
+    indexed by K together with an extra index, and one final coordinate.
+    The compared declaration asserts the actual code as a submodule of linear
+    maps on this space. A linear map on the code is exhibited whose matrix
+    coefficients are the transpose of the original coefficients in the
+    coordinate basis. Equal kernels are equivalent to equal row spaces,
+    equal images give equal column spaces, and rank equality is stated.
+    The exclusion is for each form of the cited ambient classification.
+review:
+  status: agent-reviewed
+  notes: Independent human mathematical and priority review is pending.
+alignment:
+  statements:
+    - source: Theorem 1
+      lean: DiscreteGeometry.RankMetricCounterexample.exists_rank_metric_counterexample
+      module: PaperFG025Challenge
+      status: proved

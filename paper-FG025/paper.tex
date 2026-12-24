@@ -1,0 +1,72 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{A counterexample to the rank-one-generated rank-metric extension property}
+\author{Pragyaan Gaur}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every finite field of order $q>2$ we construct a $2(q+1)$-dimensional rank-one-generated code of $(q+2)\times(q+2)$ matrices and an invertible linear code map which preserves the row and column space of every codeword but admits no ambient linear rank isometry extension. This gives a negative answer to Question 2.10 of Gorla and Salizzoni for every $q>2$. All properties of the construction, including both forms of nonextendibility and the transpose interpretation, have Lean proofs.
+\end{abstract}
+
+\begin{theorem}\label{thm:main}
+Let $K$ be a finite field of order $q>2$. There is a rank-one-generated code $C\leq K^{(q+2)\times(q+2)}$ of dimension $2(q+1)$ and a $K$-linear automorphism $\phi:C\to C$ such that, for all $M\in C$,
+\[
+ \operatorname{rowsp}\phi(M)=\operatorname{rowsp}M,\qquad
+ \operatorname{colsp}\phi(M)=\operatorname{colsp}M,
+\]
+yet neither $\phi(M)=AMB$ nor $\phi(M)=AM^{\mathrm T}B$ can hold for every $M\in C$ with fixed invertible $A,B$.
+\end{theorem}
+
+\section{Construction}
+Let $I=K\cup\{\infty\}$, and use the vector space $V=K^I\oplus K$ with coordinate vectors $e_i$ for $i\in I$ and last coordinate vector $t$. Put $s=\sum_{i\in I}e_i$. For $x=(x_i,x_*)\in V$ define
+\[
+ r_i(x)=\sum_{j\in I}x_j-i x_*\quad(i\in K),\qquad
+ r_\infty(x)=x_*.
+\]
+The corresponding column vectors are $p_i=s-it$ for $i\in K$ and $p_\infty=t$. They satisfy $r_i(x)=p_i^{\mathrm T}x$ in the displayed coordinate basis. The $q+1$ rank-one matrices
+\[
+ R_i=e_i r_i,\qquad S_i=R_i^{\mathrm T}=p_i e_i^{\mathrm T}\qquad(i\in I)
+\]
+form two families. For coefficient vectors $a,b\in K^I$, write $R(a)=\sum_i a_iR_i$ and $S(b)=\sum_i b_iS_i$, and set $C=\{R(a)+S(b):a,b\in K^I\}$.
+
+Choose $\lambda\in K\setminus\{0,1\}$. Our map on $C$ is
+\[
+ \phi(R(a)+S(b))=R(a)+\lambda S(b).
+\]
+
+\section{Separation and exact row and column spaces}
+For every $x\in V$ some $r_i(x)$ vanishes: if $x_*=0$ take $i=\infty$, and otherwise take $i=(\sum_jx_j)/x_*$. The vector $R(a)x$ has last coordinate zero and $i$th coordinate $a_i r_i(x)=0$. Every first coordinate of $S(b)x$ has the same value, since all $p_j$ are in $\langle s,t\rangle$.
+
+If $R(a)x+S(b)x=0$, comparison of the $i$th coordinate shows that every first coordinate of $S(b)x$ is zero. Comparison of the last coordinate gives zero there as well. Thus
+\begin{equation}\label{eq:sep}
+ (R(a)+S(b))x=0\quad\Longleftrightarrow\quad R(a)x=S(b)x=0.
+\end{equation}
+The same statement holds for $\lambda b$, and $\lambda\ne0$, so $\ker\phi(M)=\ker M$ for all $M$. In finite-dimensional matrix spaces the row space is the annihilator of the kernel, giving row-space equality.
+
+The family of generators is linearly independent. Indeed, if $R(a)+S(b)=0$, equation~\eqref{eq:sep} gives $R(a)=S(b)=0$. The nonzero functional $r_i$ and the $i$th coordinate of $R(a)$ force $a_i=0$ for every $i$. Evaluating $S(b)$ on $e_i$ gives $b_i p_i=0$ and $p_i\ne0$, hence $b_i=0$. This proves the asserted dimension, and $\phi$ is a well-defined automorphism by its invertible action on the coefficients.
+
+Taking transposes gives $M^{\mathrm T}=R(b)+S(a)$ and $\phi(M)^{\mathrm T}=\lambda(R(b)+\lambda^{-1}S(a))$. Equation~\eqref{eq:sep} therefore gives equality of their kernels. Their row spaces are equal, which is exactly the column-space equality of $M$ and $\phi(M)$. Hence $\phi$ preserves ranks, and linearity gives a rank isometry. It satisfies the prescribed structural property of Gorla--Salizzoni with identity left and right matrices.
+
+\section{Obstruction to two-sided extensions}
+Suppose $\phi(M)=AMB$ on all of $C$. The equality on a nonzero rank-one map implies that $A$ preserves its column line and $B$ preserves its row line. The lines $K e_i$ and $K p_i$ are consequently all invariant under $A$.
+
+Write $Ae_i=c_i e_i$, $As=d s$ (using $p_0=s$), and $At=c t$ (using $p_\infty=t$), with nonzero scalars. Since $s=\sum_i e_i$, comparison of independent coordinates gives $c_i=d$ for every $i$. Invariance of $p_1=s-t$ gives $d=c$ by independence of $s$ and $t$. Thus $A=d\operatorname{Id}_V$.
+
+The action on $R_0$ gives $d r_0B=r_0$. The action on all $S_i$ gives $d e_i^{\mathrm T}B=\lambda e_i^{\mathrm T}$. Summing the latter equations and using $r_0=\sum_i e_i^{\mathrm T}$ gives $d r_0 B=\lambda r_0$. Since $r_0\ne0$, this forces $\lambda=1$, a contradiction.
+
+Suppose instead $\phi(M)=AM^{\mathrm T}B$. Its action on $R_i$ forces $A(Kp_i)=Ke_i$ for every $i\in I$. The $p_i$ span a two-dimensional space while the $e_i$ span dimension $q+1$. This contradicts invertibility of $A$. Equivalently, the relation $p_1=p_0-p_\infty$ is mapped to a relation among three distinct coordinate vectors with nonzero coefficients.
+
+This proves Theorem~\ref{thm:main}. The classification of ambient linear rank isometries (Theorem 1.3 of \cite{gs}) states that these two forms exhaust the possibilities for square matrices. Thus the construction gives a negative answer to their Question 2.10 for every $q>2$. Their binary positive result remains applicable.
+
+\section{Verification and provenance}
+The Lean proof uses the actual space $K^I\oplus K$ and rank-one linear maps. It verifies both evaluation and dual-evaluation separation, gives the linear automorphism on the actual code submodule, proves exact kernel and image preservation, counts the code dimension and verifies that exchanging the two coefficient families is the coordinate matrix transpose. Both nonextendibility arguments are formalized with arbitrary invertible linear factors. The existential principal declaration bundles these facts. The ambient rank-isometry classification is a cited result, and the Lean theorem excludes both of its forms explicitly.
+
+An independent exhaustive implementation at $q=3$ checks the $3^8=6561$ distinct codewords of the $5\times5$ example by row and column Gaussian elimination. The rank counts for ranks $0,1,2,3,4$ are $1,16,208,1152,5184$ respectively, and every codeword preserves both spaces. The general proof is independent of this numerical check.
+
+The construction arose from the question of whether kernel-preserving rank-one-generated code maps extend over small fields and is an independent mathematical result. Literature priority and independent human mathematical review remain pending.
+
+\begin{thebibliography}{1}
+\bibitem{gs} E. Gorla and F. Salizzoni, MacWilliams' Extension Theorem for rank-metric codes, \textit{J. Symbolic Comput.} 122 (2024), 102263. arXiv:2304.13341.
+\end{thebibliography}
+\end{document}
