@@ -10,7 +10,7 @@ public import Mathlib.Tactic
 
 namespace DiscreteGeometry.AffineAvoiders
 
-abbrev F := ZMod 2
+section
 variable {V : Type*} [AddCommGroup V] [Module (ZMod 2) V] [Fintype V]
 
 def IsAvoider (k : ℕ) (S : Finset V) : Prop :=
@@ -35,6 +35,12 @@ theorem minimum_is_affine_flat {k : ℕ} {S : Finset V}
       ∀ y : V, y ∈ S ↔ y-x ∈ U := by
   sorry
 
+end
+
+abbrev F := ZMod 2
+section
+variable {V : Type*} [AddCommGroup V] [Module F V] [Fintype V]
+
 theorem strict_gap_is_flat {k : ℕ} {S : Finset V} (hk : 1≤k) (hkn : k≤Module.finrank F V)
     (hS : S.Nonempty) (ha : IsAvoider k S)
     (hsmall : S.card < 3*2^(Module.finrank F V-k)) :
@@ -48,4 +54,5 @@ theorem second_avoider_size {k : ℕ} (hk : 2≤k) (hkn : k≤Module.finrank F V
       S.card≠2^(Module.finrank F V-k+1) → 3*2^(Module.finrank F V-k)≤S.card := by
   sorry
 
+end
 end DiscreteGeometry.AffineAvoiders
