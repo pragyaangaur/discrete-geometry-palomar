@@ -17,7 +17,7 @@ sources:
   - title: Minimum sizes of affinely spanning binary hyperplane avoiders
     authors: [Pragyaan Gaur]
     type: paper
-    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG029/paper.pdf
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/193b41bada1d0e585a63e3ee3ee9f950004bd6ab/paper-FG029/paper.pdf
     location: Theorem 1 and homogeneous spanning equivalence
     relationship: formalizes
     author_endorsement: participated
