@@ -1,0 +1,56 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Minimum sizes of affinely spanning binary hyperplane avoiders}
+\author{Pragyaan Gaur}
+\begin{document}
+\begin{abstract}
+A set in the binary affine space $\mathrm{AG}(n,2)$ is a hyperplane avoider if no affine hyperplane meets it in exactly one point. We determine the minimum size of an affinely spanning hyperplane avoider: $n+2$ in even dimension and $n+3$ in odd dimension, for every $n\ge2$. The proof uses homogeneous evaluation codes and explicit even zero-sum subsets. The lower bounds, constructions and affine-spanning equivalence are fully formalized in Lean.
+\end{abstract}
+\maketitle
+
+\begin{theorem}\label{thm:min}
+Let $n\ge2$. Among affinely spanning subsets of $\mathrm{AG}(n,2)$ that meet no affine hyperplane in exactly one point, the minimum cardinality is
+\[
+ m(n)=\begin{cases}n+2,&n\text{ even},\\ n+3,&n\text{ odd}.\end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Put $F=\mathbb F_2$, $V=F^n$, and let $S\subset V$ be an affinely spanning hyperplane avoider of size $m$. Consider the linear evaluation map
+\[
+ E:(V\oplus F)^*\longrightarrow F^S,\qquad
+ E(h)_x=h(x,1).
+\]
+Affine spanning is equivalent to the vectors $(x,1)$ spanning $V\oplus F$, so $E$ is injective. Its image $W$ has dimension $n+1$ and contains the constant-one vector, obtained by projecting onto the final coordinate. In particular $m\ge n+1$.
+
+For any $x\in S$, the coordinate unit vector $e_x$ does not belong to $W$. Indeed, if $h$ evaluates to one at $x$ and zero at all other points, its affine function on $V$ cannot be constant, since $m\ge n+1\ge3$. Thus $\{y\in V:h(y,1)=1\}$ would be an affine hyperplane meeting $S$ in the singleton $\{x\}$, a contradiction. Consequently $W$ is a proper subspace and $m\ge n+2$.
+
+Suppose equality holds. The space $W$ is then a hyperplane in $F^S$. Choose a nonzero linear functional $\ell:F^S\to F$ with $W=\ker\ell$. Since $e_x\notin W$ for every $x$, we have $\ell(e_x)=1$ for every coordinate. Therefore $\ell$ is the sum of coordinate entries. As the constant-one vector belongs to $W$, we obtain $m=0$ in $F$. Hence $n+2=m$ must be even; for odd $n$ the bound strengthens to $m\ge n+3$.
+
+For the constructions, call a subset $C\subset V$ even zero-sum if $|C|$ is even and $\sum_{x\in C}x=0$. Every affine function $f:V\to F$ then satisfies
+\[
+ \sum_{x\in C}f(x)=0.
+\]
+If $S$ is covered by even zero-sum subsets contained in $S$, a hyperplane cannot meet $S$ in a singleton $x$: take a covering subset containing $x$ and an affine function equal to one exactly on the hyperplane. Its sum over that subset would be one. Thus any such cover implies hyperplane avoidance.
+
+For even $n$, use the standard basis $e_1,\ldots,e_n$ and take
+\[
+ S=\{0,e_1,\ldots,e_n,e_1+\cdots+e_n\}.
+\]
+The $n+2$ points are distinct for $n\ge2$, form an even zero-sum set and include an affine frame. They attain the lower bound.
+
+For odd $n\ge3$, let $v_i=\sum_{j\ne i}e_j$ for $i\in\{1,2\}$ and take
+\[
+ S=\{0,e_1,\ldots,e_n,v_1,v_2\}.
+\]
+The two added vectors have weight $n-1\ge2$ and are distinct, so $|S|=n+3$. For each $i=1,2$ the subset $\{0,v_i\}\cup\{e_j:j\ne i\}$ has even size $n+1$ and sum zero. Together the two subsets cover $S$. The affine frame is contained in $S$, proving spanning and avoidance and completing the proof.
+\end{proof}
+
+\paragraph{Formal verification.} The Lean development uses the actual finite binary vector space, linear dual, injective homogeneous evaluation map and its range, the true hyperplane-avoidance predicate with arbitrary submodules of dimension $n-1$, and the explicitly constructed finite subsets of $F^n$. It verifies the equivalence between homogeneous spanning and noncontainment in an affine hyperplane for nonempty sets. The principal theorem \texttt{spanning\_hyperplane\_minimum} proves the lower bound and attainment for every $n\ge2$. An independent Python checker enumerates all smaller spanning cardinalities in dimensions 2--4 and checks the displayed construction against every hyperplane up to dimension 12.
+
+\paragraph{Context.} Contribution 08 of the December 2026 research supplement \cite{supplement} addresses sizes of general binary affine avoiders and exhibits a spanning six-point hexad in dimension four. Theorem~\ref{thm:min} treats the additional affine-spanning constraint in all dimensions when $k=n-1$. The same proof gives the exact parity obstruction at the lower boundary without any computational classification. Literature priority and independent human mathematical review remain pending.
+
+\begin{thebibliography}{1}
+\bibitem{supplement} S. Kurz et al., \emph{Forty-Two Problems in Finite Geometry and Codes}, research supplement, Contribution 08, 2026.
+\end{thebibliography}
+\end{document}

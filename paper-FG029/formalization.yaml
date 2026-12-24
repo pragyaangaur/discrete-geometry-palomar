@@ -1,0 +1,68 @@
+version: v0.4
+project:
+  name: Minimum sizes of affinely spanning binary hyperplane avoiders
+  description: >-
+    For every n at least two the minimum size of an affinely spanning
+    subset of the binary affine n-space that meets no affine hyperplane
+    in exactly one point is n+2 for even n and n+3 for odd n.
+  authors: [Pragyaan Gaur]
+  responsible_maintainers: [Pragyaan Gaur]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: [51E21, 05B25]
+sources:
+  - title: Minimum sizes of affinely spanning binary hyperplane avoiders
+    authors: [Pragyaan Gaur]
+    type: paper
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG029/paper.pdf
+    location: Theorem 1 and homogeneous spanning equivalence
+    relationship: formalizes
+    author_endorsement: participated
+related_formalizations: []
+status:
+  scope: Exact minimum size, both all-dimensional lower bounds, explicit even and odd constructions, and equivalence of homogeneous spanning with noncontainment in an affine hyperplane for nonempty sets.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DiscreteGeometry.AffineAvoiders.spanning_hyperplane_minimum
+      file: DiscreteGeometry/AffineSpanning.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG029/comparator.json
+    - declaration: DiscreteGeometry.AffineAvoiders.affineSpans_iff_no_constant
+      file: DiscreteGeometry/AffineSpanning.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG029/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: Derived the homogeneous evaluation argument and even zero-sum subset constructions, verified their Lean proofs and independent Python checks.
+  notes: The author selected and directed the research. No AI system is credited as an author.
+fidelity:
+  divergences: >-
+    The actual hyperplane avoider definition quantifies over all submodules
+    of the specified dimension through each member. The affine spanning
+    condition is homogeneous linear spanning, and its equivalence with
+    noncontainment in a proper affine hyperplane for a nonempty set is
+    also verified. The minimum theorem uses the coordinate vector space
+    over ZMod 2.
+review:
+  status: agent-reviewed
+  notes: Independent human mathematical and literature-priority review pending.
+alignment:
+  statements:
+    - source: Theorem 1
+      lean: DiscreteGeometry.AffineAvoiders.spanning_hyperplane_minimum
+      module: PaperFG029Challenge
+      status: proved
+    - source: Homogeneous spanning equivalence in Theorem 1 proof
+      lean: DiscreteGeometry.AffineAvoiders.affineSpans_iff_no_constant
+      module: PaperFG029Challenge
+      status: proved

@@ -26,5 +26,6 @@ Standalone statement surfaces and complete Lean developments for principal resul
 
 - [FG027 — Sharpness of kernel-preserving extension bounds for rank-one-generated codes](paper-FG027/formalization.yaml) ([manuscript](paper-FG027/paper.pdf))
 - [FG028 — Nine disjoint trace-type blocking sets in the projective plane of order 27](paper-FG028/formalization.yaml) ([manuscript](paper-FG028/paper.pdf))
+- [FG029 — Minimum sizes of affinely spanning binary hyperplane avoiders](paper-FG029/formalization.yaml) ([manuscript](paper-FG029/paper.pdf))
 
 Each selected result has independent Mathlib-only Challenge declarations and a Solution linked to the full ported proof. Challenge placeholders are intentional. The papers and formalizations await independent mathematical review.

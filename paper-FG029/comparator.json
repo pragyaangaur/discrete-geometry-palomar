@@ -1,0 +1,20 @@
+{
+  "challenge_module": "PaperFG029Challenge",
+  "solution_module": "PaperFG029Solution",
+  "theorem_names": [
+    "DiscreteGeometry.AffineAvoiders.spanning_hyperplane_minimum",
+    "DiscreteGeometry.AffineAvoiders.affineSpans_iff_no_constant"
+  ],
+  "definition_names": [
+    "DiscreteGeometry.AffineAvoiders.F",
+    "DiscreteGeometry.AffineAvoiders.IsAvoider",
+    "DiscreteGeometry.AffineAvoiders.AffineSpans",
+    "DiscreteGeometry.AffineAvoiders.Coord"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
