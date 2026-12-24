@@ -1,0 +1,60 @@
+version: v0.4
+project:
+  name: Nine disjoint trace-type blocking sets in the projective plane of order 27
+  description: >-
+    An explicit family of nine pairwise disjoint 37-point blocking sets in
+    PG(2,27), covering 333 projective points. The field, normalized coordinates,
+    blocking condition, cardinalities and pairwise disjointness are proved
+    in Lean.
+  authors: [Pragyaan Gaur]
+  responsible_maintainers: [Pragyaan Gaur]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: [51E21, 05B25]
+sources:
+  - title: Nine disjoint trace-type blocking sets in the projective plane of order 27
+    authors: [Pragyaan Gaur]
+    type: paper
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG028/paper.pdf
+    location: Theorem 1
+    relationship: formalizes
+    author_endorsement: participated
+related_formalizations: []
+status:
+  scope: The principal existence theorem for nine disjoint blocking sets of size 37, with an actual field of cardinality 27 and normalized projective coordinates.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DiscreteGeometry.CubicBlocking.exists_nine_blocking_sets_order27
+      file: DiscreteGeometry/CubicBlocking.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG028/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: Seeded search for disjoint projective images, explicit finite certificates, independent Python arithmetic and enumeration, Lean field and algebraic reflection proofs.
+  notes: The author selected and directed the research. No AI system is credited as an author.
+fidelity:
+  divergences: >-
+    Each projective point is represented by its unique vector whose first
+    nonzero coordinate is one; line incidence is the vanishing dot product
+    with a nonzero normal. The field is constructed from three ternary
+    coefficients. The trace-type weight and line intersection distributions
+    are additionally verified by an independent Python certificate. The
+    principal Lean theorem gives an actual field and the nine point sets.
+review:
+  status: agent-reviewed
+  notes: Independent human mathematical and literature-priority review pending.
+alignment:
+  statements:
+    - source: Theorem 1, disjoint blocking sets
+      lean: DiscreteGeometry.CubicBlocking.exists_nine_blocking_sets_order27
+      module: PaperFG028Challenge
+      status: proved

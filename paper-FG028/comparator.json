@@ -1,0 +1,14 @@
+{
+  "challenge_module": "PaperFG028Challenge",
+  "solution_module": "PaperFG028Solution",
+  "theorem_names": [
+    "DiscreteGeometry.CubicBlocking.exists_nine_blocking_sets_order27"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

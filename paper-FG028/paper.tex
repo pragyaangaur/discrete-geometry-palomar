@@ -1,0 +1,49 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Nine disjoint trace-type blocking sets in the projective plane of order 27}
+\author{Pragyaan Gaur}
+\begin{document}
+\begin{abstract}
+We construct nine pairwise disjoint blocking sets of size 37 in $\mathrm{PG}(2,27)$, covering 333 projective points. The sets are projective images of the same four-dimensional ternary subspace, with one point of weight two. The concrete construction, field arithmetic, blocking property, sizes and disjointness are verified in Lean. An independent checker confirms the weight and line intersection distributions.
+\end{abstract}
+\maketitle
+
+\begin{theorem}\label{thm:packing}
+There exist nine pairwise disjoint 37-point blocking sets in $\mathrm{PG}(2,27)$. Consequently this plane has a nine-fold blocking set of size 333.
+\end{theorem}
+\begin{proof}
+Use $K=\mathbb F_3[\alpha]/(\alpha^3-\alpha-1)$, a field because the defining cubic has no root in $\mathbb F_3$. Encode $a+b\alpha+c\alpha^2$ by the integer $a+3b+9c$, with each coefficient in $\{0,1,2\}$. Let
+\[
+ U=\{(s,w,t):s,t\in\mathbb F_3,\ w\in\langle 1,\alpha\rangle_{\mathbb F_3}\}\subset K^3.
+\]
+For a $3\times3$ matrix $M$ over $K$, let $B(M)$ be the set of projective points represented by nonzero vectors in $MU$. Use the following nine matrices, listed row by row in the indicated field encoding:
+\[
+\begin{array}{c|rrr|rrr|rrr}
+ i&\multicolumn{3}{c|}{\text{row 1}}&\multicolumn{3}{c|}{\text{row 2}}&\multicolumn{3}{c}{\text{row 3}}\\\hline
+1&1&0&0&0&1&0&0&0&1\\
+2&2&12&5&24&15&5&17&17&1\\
+3&22&16&8&7&2&13&9&11&6\\
+4&13&19&18&19&14&1&0&17&4\\
+5&18&23&3&6&25&5&10&3&23\\
+6&9&24&5&20&2&2&9&10&21\\
+7&19&13&25&24&1&13&5&16&25\\
+8&16&13&21&21&13&17&6&10&7\\
+9&13&19&20&14&1&10&23&10&21
+\end{array}
+\]
+All nine matrices are invertible, and $|MU|=81$ for every listed matrix. For each pair of vectors in $MU$ their difference lies in $MU$. Fix any nonzero line normal $a\in K^3$. The map $x\mapsto a\cdot x$ takes at most 27 values on the 81 vectors of $MU$. Two distinct vectors therefore have the same value, and their nonzero difference defines a point of $B(M)$ on the line with normal $a$. Hence each $B(M)$ blocks every projective line.
+
+For each $M$, enumerate the 81 vectors $M(s,w,t)$ with encoded $s,t\in\{0,1,2\}$ and $0\leq w<9$. Discard zero, and multiply each remaining vector by the inverse of its first nonzero coordinate. This gives the unique normalized vector for each projective point. In the nine lists of distinct normalized vectors there are respectively 37 points each, and their union has 333 elements. These finite assertions can be checked by componentwise addition and multiplication modulo $\alpha^3-\alpha-1$. Explicitly, using the encoding $729x+27y+z$ for a normalized triple, the checked pairwise intersection counts are all zero. The accompanying implementation and Lean reflection proof establish these counts directly from the matrices. Since a point belongs to at most one set, every line meets the union in at least nine points.
+\end{proof}
+
+\paragraph{Trace type.} The subspace $U$ has ternary dimension four and spans $K^3$. Its points with $s=t=0$ form one projective point of weight two. If $(s,t)\ne(0,0)$, then scalar proportionality between two vectors of $U$ forces the scalar into $\mathbb F_3^*$, giving weight one. The same holds after each invertible matrix transformation. Thus every set is of the trace type in Contribution 05 of the research supplement \cite{supplement}. The independent checker finds one fiber of size eight and 36 of size two among the 80 nonzero vectors, and line intersection sizes $1,4,10$ with multiplicities $672,81,4$ for each set.
+
+\paragraph{Computation and formal verification.} A randomized search sampled distinct invertible projectivities disjoint from the identity set, then built cliques of disjoint sets by randomized greedy selection. The supplied search code, with pool size 120000, 10000 restarts and seed 92737, recovered the displayed matrices. The proof is based on the displayed certificate. Lean constructs a field of order 27 from three $\mathbb Z/3\mathbb Z$ coefficients, verifies subtraction closure, projective normalization and uniqueness, and proves blocking by the pigeonhole argument. It proves reflection of the field operations and normalization into natural-number computations and checks the actual vector counts, point counts and disjointness by kernel reduction. The theorem \texttt{exists\_nine\_blocking\_sets\_order27} states the result for an actual field and normalized projective representatives. Weight and line intersection distributions are additionally checked by independent Python enumeration. No search-based upper bound is asserted.
+
+The supplement describes seven disjoint sets found in a sample at order 27 (printed p.~30), and gives an upper bound of 18 for the trace-type packing (printed p.~27). This construction improves that reported sampled lower bound to nine. Literature priority and independent human review remain pending.
+
+\begin{thebibliography}{1}
+\bibitem{supplement} S. Kurz et al., \emph{Forty-Two Problems in Finite Geometry and Codes}, research supplement, Contribution 05, pp.~25--30, 2026.
+\end{thebibliography}
+\end{document}
