@@ -21,7 +21,7 @@ sources:
   - title: Sharpness of kernel-preserving extension bounds for rank-one-generated codes
     authors: [Pragyaan Gaur]
     type: paper
-    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG027/paper.pdf
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/f804811f7c668b762c44736a4a1e3b44183b152d/paper-FG027/paper.pdf
     location: Theorem 1 and image-space discussion
     relationship: formalizes
     author_endorsement: participated
