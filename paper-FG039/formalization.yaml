@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: All perfect radius-one lengths for binary two-by-two sum-rank blocks
+  description: >-
+    Positive perfect radius-one binary two-by-two matrix block lengths are exactly (2^(6m)-1)/9 for positive m. Necessity includes nonlinear codes and sufficiency is binary-linear with dimension 4t-6m. A spread lift of a verified six-bit seed also excludes a common four-element-field scalar operator preserving every rank-one syndrome block.
+  authors: [Pragyaan Gaur]
+  responsible_maintainers: [Pragyaan Gaur]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: [94B05, 51E20]
+sources:
+  - title: All perfect radius-one lengths for binary two-by-two sum-rank blocks
+    authors: [Pragyaan Gaur]
+    type: paper
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG039/paper.pdf
+    location: Theorems 1 and 2
+    relationship: formalizes
+    author_endorsement: participated
+related_formalizations: []
+status:
+  scope: Positive perfect radius-one binary two-by-two matrix block lengths are exactly (2^(6m)-1)/9 for positive m. Necessity includes nonlinear codes and sufficiency is binary-linear with dimension 4t-6m. A spread lift of a verified six-bit seed also excludes a common four-element-field scalar operator preserving every rank-one syndrome block.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DiscreteGeometry.PerfectSumRank.positive_perfect_lengths
+      file: DiscreteGeometry/PerfectSumRank.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG039/comparator.json
+    - declaration: DiscreteGeometry.PerfectSumRank.perfect_at_length_dimension
+      file: DiscreteGeometry/PerfectSumRank.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG039/comparator.json
+    - declaration: DiscreteGeometry.PerfectSumRank.nonprojective_all_positive_lengths
+      file: DiscreteGeometry/PerfectSumRank.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG039/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: Independently recovered the seed linear-map columns, developed the spread lift and exact length necessity, checked their complete Lean implementation, and prepared separate challenge and solution surfaces.
+  notes: The author selected and directed the research. No AI system is credited as an author.
+fidelity:
+  divergences: >-
+    The actual matrix rank determines the sum-rank weight. Perfectness
+    means every ambient word belongs to exactly one radius-one ball.
+    The finite-field spread uses projectivization over GaloisField 2 6.
+    The common scalar obstruction is formulated as nonexistence of a
+    binary-linear endomorphism with quadratic relation J squared plus J plus
+    identity equal to zero, preserving each individual rank-one image.
+review:
+  status: agent-reviewed
+  notes: Independent human mathematical and literature-priority review pending.
+alignment:
+  statements:
+    - source: Theorems 1 and 2
+      lean: DiscreteGeometry.PerfectSumRank.positive_perfect_lengths
+      module: PaperFG039Challenge
+      status: proved
+    - source: Theorems 1 and 2
+      lean: DiscreteGeometry.PerfectSumRank.perfect_at_length_dimension
+      module: PaperFG039Challenge
+      status: proved
+    - source: Theorems 1 and 2
+      lean: DiscreteGeometry.PerfectSumRank.nonprojective_all_positive_lengths
+      module: PaperFG039Challenge
+      status: proved

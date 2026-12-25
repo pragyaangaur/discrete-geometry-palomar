@@ -1,0 +1,86 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.85in]{geometry}
+\setlength{\emergencystretch}{1em}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\title{All perfect radius-one lengths for binary two-by-two sum-rank blocks}
+\author{Pragyaan Gaur}
+\begin{document}
+\begin{abstract}
+Let the blocks of a binary sum-rank code be two-by-two matrices. Perfect radius-one codes of positive block length $t$ exist exactly when $t=(2^{6m}-1)/9$ for a positive integer $m$. Necessity holds for nonlinear codes and sufficiency is realized by binary-linear codes. We lift an explicit partition of the 63 nonzero six-bit syndromes into seven rank-one blocks along a Desarguesian spread of six-spaces. This construction also has no common four-element-field scalar structure preserving every rank-one syndrome block. The full existence and necessity theorems and the scalar-structure obstruction are formalized in Lean.
+\end{abstract}
+\maketitle
+
+Let $M$ be the binary vector space of $2\times2$ matrices and give $M^t$ the sum-rank distance
+$d(X,Y)=\sum_{j=1}^t \operatorname{rank}(X_j-Y_j)$. A subset $C\subset M^t$ is perfect of radius one if every $X$ lies in exactly one ball of radius one centered in $C$. Contribution 31 of the research supplement \cite{Kurz} records a seven-block perfect code and studies equivalence and switching of its syndrome partition. The perfect-length question is addressed here via a spread construction; global equivalence of the codes remains open.
+
+\begin{theorem}\label{main}
+For any $t\ge1$, a perfect radius-one code in $M^t$ exists if and only if
+\[
+ t=\frac{2^{6m}-1}{9}\qquad(m\ge1).
+\]
+At every such length a binary-linear perfect code exists, with dimension $4t-6m$.
+\end{theorem}
+\begin{proof}[Necessity]
+There are precisely nine nonzero rank-one matrices in $M$. A radius-one ball contains the zero error and the nine rank-one errors in each of the $t$ individual positions. Its cardinality is $1+9t$. A perfect code partitions the ambient space by such balls, so
+\[
+ |C|(1+9t)=2^{4t}.
+\]
+Thus $1+9t=2^r$ for an integer $r$, and $2^r\equiv1\pmod9$. The multiplicative order of two modulo nine is six, since the residues of $2^j$ for $j=0,1,\ldots,5$ are $1,2,4,8,7,5$. Therefore $6\mid r$, and writing $r=6m$ proves the stated necessity, with $m>0$ for positive $t$.
+\end{proof}
+
+\section{A six-dimensional seed}
+Represent the nonzero elements of a six-dimensional binary vector space by integers $1,\ldots,63$, whose bits give standard coordinates. For each of seven indices let $f_i:M\to\mathbb F_2^6$ be the binary-linear map whose four column vectors, ordered by the matrix coordinates $(00,01,10,11)$, are
+\[
+\begin{array}{c|rrrr}
+i&00&01&10&11\\\hline
+0&1&2&12&6\\
+1&5&11&27&45\\
+2&7&8&19&32\\
+3&16&33&34&48\\
+4&21&42&43&61\\
+5&24&44&47&53\\
+6&28&37&39&58
+\end{array}
+\]
+These columns were obtained by finding an independent four-vector presentation of each of the seven source blocks in Class 0 of \cite{Kurz}. Let $R\subset M$ be the nine rank-one matrices. Each $f_i$ is injective, and the sets $f_i(R)$ partition all 63 nonzero six-bit syndromes. These assertions are finite computations by binary addition, fully kernel checked in Lean. The table gives a reproducible seed without any classification requirement.
+
+\section{The spread lift}
+\begin{proof}[Sufficiency in Theorem~\ref{main}]
+Choose a binary-linear isomorphism $e:\mathbb F_2^6\to L$, where $L=\mathbb F_{64}$. Let the target syndrome space be $V=L^m$. Its one-dimensional $L$-subspaces partition $V\setminus\{0\}$ into $N=(64^m-1)/63$ sets of size 63. For each such line $P$, choose a nonzero representative $v_P$. For each $i=0,\ldots,6$ define a binary-linear block syndrome map
+\[
+ g_{P,i}:M\longrightarrow V,\qquad A\longmapsto e(f_i(A))v_P.
+\]
+The seven images $g_{P,i}(R)$ partition $P\setminus\{0\}$ because multiplication by $v_P$ identifies $L$ with $P$. Across all $P$ the $7N=(64^m-1)/9=t$ block images partition $V\setminus\{0\}$.
+
+On the resulting matrix-block product define the linear syndrome map
+\[
+ H((A_{P,i}))=\sum_{P,i}g_{P,i}(A_{P,i}).
+\]
+Each of its nonzero values occurs as the syndrome of exactly one rank-one error in exactly one block. The zero value corresponds to the unique zero error. Hence for each $X$, there is a unique error $E$ of sum-rank weight at most one with $H(E)=H(X)$. The vector $X-E$ lies in $\ker H$ and is the unique codeword within radius one of $X$. Thus $C=\ker H$ is binary-linear and perfect.
+
+The syndrome map is onto a binary space of dimension $6m$. Since the ambient dimension is $4t$, the kernel dimension equals $4t-6m$.
+\end{proof}
+
+\section{Absence of a common four-element-field scalar}
+\begin{theorem}\label{nonproj}
+At every positive length in Theorem~\ref{main}, the preceding syndrome partition admits no common binary-linear operator $J$ with $J^2+J+I=0$ that preserves each rank-one syndrome block.
+\end{theorem}
+\begin{proof}
+The explicit seed has
+\[
+ f_1(R)\cap f_2(M)=\{27\}.
+\]
+This can be checked directly from the four columns in each row. Fix any line $P$ in the spread and let $y=e(27)v_P\ne0$. Then $g_{P,1}(R)\cap g_{P,2}(M)=\{y\}$ by injectivity of the line embedding.
+
+Suppose $J$ preserves each rank-one syndrome block, in particular $g_{P,1}(R)$ and $g_{P,2}(R)$. Rank-one matrices span $M$, so by linearity $J$ preserves $g_{P,2}(M)$. It must therefore preserve the singleton intersection, giving $Jy=y$. But $(J^2+J+I)y=y\ne0$ in characteristic two, contradicting the assumed operator equation.
+\end{proof}
+A common four-element-field scalar structure under which each block is a union of nonzero scalar orbits would provide such an operator by multiplication by a root of $X^2+X+1$. Thus the lifted partitions are nonprojective in the sense of Contribution 31 of \cite{Kurz}.
+
+\paragraph{Verification and scope.}
+The Lean module \texttt{PerfectSumRank.lean} represents block matrices by the actual matrix type and uses the actual sum of matrix ranks as weight. It verifies the rank-one criterion, nine-element rank-one set, seed partition and injectivity, spread lift, syndrome bijection on the radius-one ball, perfect kernel and code dimension, and the tiling necessity for arbitrary sets. The main theorems are \texttt{positive\_perfect\_lengths}, \texttt{perfect\_at\_length\_dimension} and \texttt{nonprojective\_all\_positive\_lengths}. The included Python check uses polynomial arithmetic over $\mathbb F_{64}$ to verify the explicit lift at $m=1,2,3$. These give $t=7,455,29127$ blocks and 63,4095,262143 distinct nonzero syndromes. The lift is independent of the particular isomorphism chosen in the formal proof. Comprehensive literature priority and independent human review remain pending.
+
+\begin{thebibliography}{3}
+\bibitem{Kurz} S. Kurz et al., \emph{Forty-Two Problems in Finite Geometry and Codes}, research supplement, Contribution 31, pp. 144--147, 2026.
+\end{thebibliography}
+\end{document}

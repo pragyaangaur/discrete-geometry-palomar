@@ -1,0 +1,34 @@
+{
+  "challenge_module": "PaperFG039Challenge",
+  "solution_module": "PaperFG039Solution",
+  "theorem_names": [
+    "DiscreteGeometry.PerfectSumRank.positive_perfect_lengths",
+    "DiscreteGeometry.PerfectSumRank.perfect_at_length_dimension",
+    "DiscreteGeometry.PerfectSumRank.nonprojective_all_positive_lengths"
+  ],
+  "definition_names": [
+    "DiscreteGeometry.PerfectSumRank.K",
+    "DiscreteGeometry.PerfectSumRank.Mat",
+    "DiscreteGeometry.PerfectSumRank.SyndSix",
+    "DiscreteGeometry.PerfectSumRank.RankOne",
+    "DiscreteGeometry.PerfectSumRank.bits",
+    "DiscreteGeometry.PerfectSumRank.seedColumns",
+    "DiscreteGeometry.PerfectSumRank.seedValue",
+    "DiscreteGeometry.PerfectSumRank.seedMap",
+    "DiscreteGeometry.PerfectSumRank.Syndrome",
+    "DiscreteGeometry.PerfectSumRank.Pt",
+    "DiscreteGeometry.PerfectSumRank.BlockIndex",
+    "DiscreteGeometry.PerfectSumRank.spreadEmbed",
+    "DiscreteGeometry.PerfectSumRank.liftedMap",
+    "DiscreteGeometry.PerfectSumRank.weight",
+    "DiscreteGeometry.PerfectSumRank.Perfect",
+    "DiscreteGeometry.PerfectSumRank.F64",
+    "DiscreteGeometry.PerfectSumRank.seedEquiv"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
