@@ -1,0 +1,84 @@
+version: v0.4
+project:
+  name: A five-dimensional rank-two saturating system in every degree-five finite field extension
+  description: >-
+    For every finite degree-five extension F/K, an actual K-subspace of F cubed has dimension five, covers the ambient space by at most two F-linear multiples, and fails rank-one saturation. The explicit construction uses K+K alpha in each of the first two coordinates and K in the third coordinate.
+  authors: [Pragyaan Gaur]
+  responsible_maintainers: [Pragyaan Gaur]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: [51E20, 94B05]
+sources:
+  - title: A five-dimensional rank-two saturating system in every degree-five finite field extension
+    authors: [Pragyaan Gaur]
+    type: paper
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG036/paper.pdf
+    location: Lemma 2 and Theorem 1
+    relationship: formalizes
+    author_endorsement: participated
+related_formalizations: []
+status:
+  scope: For every finite degree-five extension F/K, an actual K-subspace of F cubed has dimension five, covers the ambient space by at most two F-linear multiples, and fails rank-one saturation. The explicit construction uses K+K alpha in each of the first two coordinates and K in the third coordinate.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DiscreteGeometry.SaturationFive.dim_candidate
+      file: DiscreteGeometry/SaturationFive.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG036/comparator.json
+    - declaration: DiscreteGeometry.SaturationFive.candidate_saturating
+      file: DiscreteGeometry/SaturationFive.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG036/comparator.json
+    - declaration: DiscreteGeometry.SaturationFive.candidate_not_rank_one
+      file: DiscreteGeometry/SaturationFive.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG036/comparator.json
+    - declaration: DiscreteGeometry.SaturationFive.saturation_dimension_five
+      file: DiscreteGeometry/SaturationFive.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG036/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: Independently developed the mathematical construction starting from a binary witness, checked its complete Lean implementation, and prepared separate challenge and solution surfaces.
+  notes: The author selected and directed the research. No AI system is credited as an author.
+fidelity:
+  divergences: >-
+    Finite fields are represented by field and algebra typeclasses. The
+    ambient space consists of three field coordinates. The principal
+    statement verifies the actual submodule dimension, universal
+    two-multiple coverage, and failure of one-multiple coverage.
+    The literature lower bound cited for the binary minimum is outside
+    the scope of this formalization.
+review:
+  status: agent-reviewed
+  notes: Independent human mathematical and literature-priority review pending.
+alignment:
+  statements:
+    - source: Lemma 2 and Theorem 1
+      lean: DiscreteGeometry.SaturationFive.dim_candidate
+      module: PaperFG036Challenge
+      status: proved
+    - source: Lemma 2 and Theorem 1
+      lean: DiscreteGeometry.SaturationFive.candidate_saturating
+      module: PaperFG036Challenge
+      status: proved
+    - source: Lemma 2 and Theorem 1
+      lean: DiscreteGeometry.SaturationFive.candidate_not_rank_one
+      module: PaperFG036Challenge
+      status: proved
+    - source: Lemma 2 and Theorem 1
+      lean: DiscreteGeometry.SaturationFive.saturation_dimension_five
+      module: PaperFG036Challenge
+      status: proved

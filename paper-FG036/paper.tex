@@ -1,0 +1,65 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A five-dimensional rank-two saturating system in every degree-five finite field extension}
+\author{Pragyaan Gaur}
+\begin{document}
+\begin{abstract}
+For every finite field $K$ and its extension $F$ of degree five, the subspace
+$U=\langle 1,\alpha\rangle_K\times\langle 1,\alpha\rangle_K\times K$ of $F^3$ is rank-two saturating whenever $1,\alpha,\alpha^2,\alpha^3$ are linearly independent over $K$. The proof uses a set of forbidden ratios whose cardinality is at most $|K|^3$ and which is not closed under addition. The construction, dimension, rank-two covering and failure of rank-one covering are fully formalized in Lean. Combined with known lower bounds, this settles the binary degree-five question in Contribution 26 of the research supplement.
+\end{abstract}
+\maketitle
+Write $q=|K|$. A rank-two saturating system in $F^3$ is a $K$-subspace such that every vector is a linear combination over $F$ of at most two of its elements, and some vector requires two. Let $s_{q^5/q}(3,2)$ denote the minimum $K$-dimension of such a system. Bartoli, Borello and Marino \cite{BBM}, Corollary 2.9, place this minimum between five and six for the prime powers of characteristic two, three or five. Contribution 26 of Kurz et al.'s research supplement \cite{Kurz} specifically asks whether the binary minimum is five or six. We give a uniform five-dimensional construction.
+
+\begin{lemma}\label{ratio}
+Suppose $1,\alpha,\alpha^2,\alpha^3$ are linearly independent over $K$ and put $W=K+K\alpha$. Then the set
+\[
+ D=\{x/y:x\in W,\ y\in W\setminus\{0\}\}
+\]
+has at most $q^3$ elements and is not an additive subgroup of $F$.
+\end{lemma}
+\begin{proof}
+Every nonzero denominator in $W$ is a $K^*$-multiple of exactly one of the $q+1$ elements $\alpha$ and $1+t\alpha$ for $t\in K$. Dividing $W$ by a representative produces a set of size $q^2$ containing $K$. Thus $D$ is a union of $q+1$ sets with this common subset, so
+\[
+ |D|\le q+(q+1)(q^2-q)=q^3.
+\]
+Both $\alpha$ and $\alpha^{-1}$ belong to $D$. If their sum belonged to $D$, there would be $a,b,c,d\in K$, with $a+b\alpha\ne0$, satisfying $(\alpha+\alpha^{-1})(a+b\alpha)=c+d\alpha$. Multiplying by $\alpha$ and rearranging gives
+\[
+ a+(b-c)\alpha+(a-d)\alpha^2+b\alpha^3=0.
+\]
+The independence assumption forces $a=b=0$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{cover}
+If $[F:K]=5$, then for every $a,b\in F$ there is $z\in F$ such that
+$a,b\in W+zW$.
+\end{lemma}
+\begin{proof}
+Extend the $K$-span of $W,a,b$, of dimension at most four, to a hyperplane $H$ of $F$. The intersection $T=H\cap\alpha^{-1}H$ has dimension at least three because each hyperplane has dimension four in the five-dimensional space. In particular $|T|\ge q^3$. Lemma~\ref{ratio} gives $z\in T\setminus D$ since otherwise $T=D$ by cardinality, contradicting the additive closure of $T$. As $0\in D$, the element $z$ is nonzero. By definition of $D$, $W\cap zW=\{0\}$, while $z,z\alpha\in H$ imply $zW\subseteq H$. Both $W$ and $zW$ have dimension two, so $W+zW=H$. This contains $a$ and $b$ as claimed.
+\end{proof}
+
+\begin{theorem}\label{main}
+For every finite field $K$ and degree-five extension $F$, there is a five-dimensional rank-two saturating $K$-subspace of $F^3$. In particular, $s_{q^5/q}(3,2)\le5$.
+\end{theorem}
+\begin{proof}
+Choose a primitive element $\alpha$ of the extension and let $U=W\times W\times K$. Its dimension is $2+2+1=5$. If $c=0$, then $(a,b,c)$ lies in the $F$-span of the two coordinate unit vectors of $U$. Otherwise apply Lemma~\ref{cover} to $a/c,b/c$ to write
+\[
+ a/c=x+zy,\qquad b/c=u+zv
+ \quad(x,y,u,v\in W).
+\]
+Consequently $(a,b,c)=c(x,u,1)+cz(y,v,0)$, a sum of two $F$-multiples of elements of $U$. Finally take $a\in F\setminus W$. If $(a,0,1)=t(x,y,k)$ for $(x,y,k)\in U$, then $k\in K^*$ and $t=k^{-1}\in K$, forcing $a\in W$, impossible. Thus the rank is exactly two.
+\end{proof}
+
+\paragraph{Binary parameter.}
+The cited lower bound in characteristic two gives $s_{32/2}(3,2)\ge5$ (also established by the exhaustive four-dimensional computation in \cite{Kurz}). The construction therefore gives $s_{32/2}(3,2)=5$; explicitly, for any degree-five root $\alpha$, a basis is $e_1,e_2,e_3,\alpha e_1,\alpha e_2$.
+
+\paragraph{Verification and scope.}
+The Lean file \texttt{SaturationFive.lean} uses actual finite fields, a field algebra structure, actual submodules and their dimensions. The full theorem \texttt{saturation\_dimension\_five} is unconditional apart from the degree-five hypothesis and gives the precise conjunction of dimension five, rank-two covering and failure of rank-one covering. Its supporting declarations include the forbidden-ratio bound and non-additivity, the hyperplane decomposition and the primitive-element existence lemma. An independent Python checker constructs finite fields via polynomial arithmetic and verifies all normalized pairs at $q=2,3$. The source lower bound is cited, and the lower bound itself is outside this formalization. The general construction was developed independently starting from a binary witness; comprehensive literature priority and independent human review remain pending.
+
+\begin{thebibliography}{9}
+\bibitem{BBM} D. Bartoli, M. Borello and G. Marino, Saturating linear sets of minimal rank, \emph{Finite Fields Appl.} 95 (2024), 102390. \href{https://arxiv.org/abs/2306.17081}{arXiv:2306.17081}.
+\bibitem{Kurz} S. Kurz et al., \emph{Forty-Two Problems in Finite Geometry and Codes}, research supplement, Contribution 26, pp. 133--134, 2026.
+\end{thebibliography}
+\end{document}

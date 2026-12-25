@@ -1,0 +1,26 @@
+{
+  "challenge_module": "PaperFG036Challenge",
+  "solution_module": "PaperFG036Solution",
+  "theorem_names": [
+    "DiscreteGeometry.SaturationFive.dim_candidate",
+    "DiscreteGeometry.SaturationFive.candidate_saturating",
+    "DiscreteGeometry.SaturationFive.candidate_not_rank_one",
+    "DiscreteGeometry.SaturationFive.saturation_dimension_five"
+  ],
+  "definition_names": [
+    "DiscreteGeometry.SaturationFive.coeff",
+    "DiscreteGeometry.SaturationFive.coeffMap",
+    "DiscreteGeometry.SaturationFive.W",
+    "DiscreteGeometry.SaturationFive.Independent",
+    "DiscreteGeometry.SaturationFive.scalarSpace",
+    "DiscreteGeometry.SaturationFive.candidate",
+    "DiscreteGeometry.SaturationFive.RankTwoSaturating",
+    "DiscreteGeometry.SaturationFive.RankOneSaturating"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
