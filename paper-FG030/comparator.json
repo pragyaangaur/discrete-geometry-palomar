@@ -1,0 +1,30 @@
+{
+  "challenge_module": "PaperFG030Challenge",
+  "solution_module": "PaperFG030Solution",
+  "theorem_names": [
+    "DiscreteGeometry.AsymmetricCover.rank_inequality",
+    "DiscreteGeometry.AsymmetricCover.puncture_inequality",
+    "DiscreteGeometry.AsymmetricCover.minimum3",
+    "DiscreteGeometry.AsymmetricCover.minimum4",
+    "DiscreteGeometry.AsymmetricCover.minimum5",
+    "DiscreteGeometry.AsymmetricCover.minimum6",
+    "DiscreteGeometry.AsymmetricCover.lower7_profile",
+    "DiscreteGeometry.AsymmetricCover.lower8_profile",
+    "DiscreteGeometry.AsymmetricCover.lower9_profile",
+    "DiscreteGeometry.AsymmetricCover.upper7",
+    "DiscreteGeometry.AsymmetricCover.upper8",
+    "DiscreteGeometry.AsymmetricCover.upper9",
+    "DiscreteGeometry.AsymmetricCover.lower8_from7",
+    "DiscreteGeometry.AsymmetricCover.lower9_from7",
+    "DiscreteGeometry.AsymmetricCover.lower9_conditional"
+  ],
+  "definition_names": [
+    "DiscreteGeometry.AsymmetricCover.Covers"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

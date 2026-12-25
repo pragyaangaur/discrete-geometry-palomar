@@ -1,0 +1,62 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Formal weight-profile bounds and small binary asymmetric covering codes}
+\author{Pragyaan Gaur}
+\begin{document}
+\begin{abstract}
+We formalize rank and puncturing inequalities for radius-two binary asymmetric covering codes. They give exact small values at lengths 3 through 6, unconditional lower bounds at lengths 7 through 9, and a fully checked conditional derivation of the length-nine lower bound 36. We independently construct and verify covers of sizes 14, 23 and 40 at lengths 7, 8 and 9, respectively. The conditional length-eight hypothesis remains open in the kernel-verified development.
+\end{abstract}
+\maketitle
+
+Identify a binary word of length $n$ with its support in $[n]$. A code $C\subseteq 2^{[n]}$ covers a target $x$ when some $c\in C$ satisfies $x\subseteq c$ and $|c\setminus x|\le2$. Write $D(n,2)$ for the minimum cardinality of such a code, and $a_i$ for the number of codewords of weight $i$.
+\begin{theorem}\label{thm:profile}
+For every $0\le r\le n$ and $0\le j\le n$, a radius-two asymmetric cover satisfies
+\[
+ \binom nr\le\sum_{i=r}^{\min(n,r+2)}\binom ir a_i,
+ \qquad
+ \binom nj D(n-j,2)\le\sum_{i=0}^{n}\binom ij a_i.
+\]
+Moreover $a_n=1$.
+\end{theorem}
+\begin{proof}
+The first inequality follows by counting targets of weight $r$. A codeword of weight $i$ contributes at most $\binom ir$ if $r\le i\le r+2$, and zero otherwise. The all-one target forces the all-one codeword, proving $a_n=1$.
+
+Fix a $j$-set $J\subseteq[n]$. Restrict to target supports containing $J$, and delete $J$ from each codeword containing it. For every target $x\subseteq[n]\setminus J$, the original code covers $x\cup J$ by a codeword $c$ containing $J$. Then $c\setminus J$ covers $x$ with the same radius. Thus the restricted family has cardinality at least $D(n-j,2)$. Summing this count over all $j$-sets $J$, each codeword of weight $i$ is counted exactly $\binom ij$ times.
+\end{proof}
+
+\begin{theorem}\label{thm:small}
+The exact minima for $n=3,4,5,6$ are respectively $2,3,5,8$. The following further bounds follow using only the two profile inequalities, together with explicit witnesses:
+\[
+ 13\le D(7,2)\le14,\quad 20\le D(8,2)\le23,\quad 33\le D(9,2)\le40.
+\]
+If $D(7,2)\ge14$, the latter two lower bounds become 22 and 35. If additionally $D(8,2)\ge23$, the length-nine lower bound becomes 36.
+\end{theorem}
+\begin{proof}
+For each length, assume that $\sum_i a_i$ is below the claimed lower bound, impose $a_n=1$ and the inequalities of Theorem~\ref{thm:profile}. Starting at length three and substituting the already proved smaller lower bounds gives an infeasible integer linear system in each case. The stronger conditional bounds substitute $D(7,2)\ge14$, or that and $D(8,2)\ge23$, as indicated. These systems are checked by integer arithmetic in Lean. An independent exact profile enumeration produces the same exclusions.
+
+The following explicit codewords, encoded by $\sum_{i\in c}2^i$ with coordinates indexed from zero, attain the claimed upper bounds:
+\begin{center}
+\begin{tabular}{c|l}
+$n$ & codewords \\\hline
+3 & 6, 7\\
+4 & 3, 14, 15\\
+5 & 7, 24, 26, 29, 31\\
+6 & 10, 13, 23, 39, 56, 59, 62, 63\\
+7 & 6, 47, 49, 53, 59, 75, 87, 92, 103, 104, 114, 125, 126, 127\\
+8 & 31, 41, 46, 66, 79, 101, 111, 115, 124, 143, 147, 148, 189, 190,\\
+  & 216, 221, 222, 227, 236, 240, 247, 251, 255\\
+9 & 55, 57, 75, 103, 115, 126, 133, 136, 155, 166, 175, 212, 221, 246,\\
+  & 247, 248, 269, 274, 302, 315, 348, 352, 374, 379, 383, 396, 415,\\
+  & 423, 433, 445, 451, 463, 469, 474, 489, 493, 506, 507, 510, 511
+\end{tabular}
+\end{center}
+For each code, enumerate all $2^n$ target supports and test containment and the difference in cardinalities with each codeword. The exact cardinality and coverage assertions are kernel-checked in Lean and reproduced by independent support enumeration.
+\end{proof}
+
+\paragraph{Verification and provenance.} Lean proves the rank and puncturing inequalities for arbitrary finite sets of coordinate positions, using cardinalities of powersets, image bounds and a double count. It groups codewords by cardinality, and derives each numerical profile exclusion by Presburger arithmetic. The seven displayed witnesses were reconstructed by search and independently verified. The exact small values and the conditional length-nine result are discussed in Contribution 40 of the research supplement \cite{supplement}; the 40-word witness at length nine matches the previously cited upper bound and improves the 41-word sample printed there. Our present proof leaves $D(7,2)\ge14$ and $D(8,2)\ge23$ as hypotheses for the stronger profile exclusions. No claim is made that the published lower bounds are improved.
+
+\begin{thebibliography}{1}
+\bibitem{supplement} S. Kurz et al., \emph{Forty-Two Problems in Finite Geometry and Codes}, research supplement, Contribution 40, pp.~173--174, 2026.
+\end{thebibliography}
+\end{document}

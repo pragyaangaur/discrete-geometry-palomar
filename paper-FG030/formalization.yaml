@@ -1,0 +1,185 @@
+version: v0.4
+project:
+  name: Formal weight-profile bounds and small binary asymmetric covering codes
+  description: >-
+    General rank and puncturing inequalities for radius-two binary asymmetric
+    covering codes, exact minima at lengths 3 through 6, explicit bounds
+    and witnesses at lengths 7 through 9, and conditional stronger profile
+    bounds with their precise smaller-length hypotheses.
+  authors: [Pragyaan Gaur]
+  responsible_maintainers: [Pragyaan Gaur]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO, cs.IT]
+  msc2020: [94B65, 05B40]
+sources:
+  - title: Formal weight-profile bounds and small binary asymmetric covering codes
+    authors: [Pragyaan Gaur]
+    type: paper
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG030/paper.pdf
+    location: Theorems 1 and 2
+    relationship: formalizes
+    author_endorsement: participated
+related_formalizations: []
+status:
+  scope: The actual asymmetric support-cover condition, general profile inequalities, exact minima at lengths 3–6, the unconditional lower and upper bounds at lengths 7–9, and conditional profile exclusions. The stronger length-nine lower bound 36 assumes D(7,2) at least 14 and D(8,2) at least 23.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DiscreteGeometry.AsymmetricCover.rank_inequality
+      file: DiscreteGeometry/AsymmetricCover.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG030/comparator.json
+    - declaration: DiscreteGeometry.AsymmetricCover.puncture_inequality
+      file: DiscreteGeometry/AsymmetricCover.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG030/comparator.json
+    - declaration: DiscreteGeometry.AsymmetricCover.minimum3
+      file: DiscreteGeometry/AsymmetricCover.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG030/comparator.json
+    - declaration: DiscreteGeometry.AsymmetricCover.minimum4
+      file: DiscreteGeometry/AsymmetricCover.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG030/comparator.json
+    - declaration: DiscreteGeometry.AsymmetricCover.minimum5
+      file: DiscreteGeometry/AsymmetricCover.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG030/comparator.json
+    - declaration: DiscreteGeometry.AsymmetricCover.minimum6
+      file: DiscreteGeometry/AsymmetricCover.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG030/comparator.json
+    - declaration: DiscreteGeometry.AsymmetricCover.lower7_profile
+      file: DiscreteGeometry/AsymmetricCover.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG030/comparator.json
+    - declaration: DiscreteGeometry.AsymmetricCover.lower8_profile
+      file: DiscreteGeometry/AsymmetricCover.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG030/comparator.json
+    - declaration: DiscreteGeometry.AsymmetricCover.lower9_profile
+      file: DiscreteGeometry/AsymmetricCover.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG030/comparator.json
+    - declaration: DiscreteGeometry.AsymmetricCover.upper7
+      file: DiscreteGeometry/AsymmetricCover.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG030/comparator.json
+    - declaration: DiscreteGeometry.AsymmetricCover.upper8
+      file: DiscreteGeometry/AsymmetricCover.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG030/comparator.json
+    - declaration: DiscreteGeometry.AsymmetricCover.upper9
+      file: DiscreteGeometry/AsymmetricCover.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG030/comparator.json
+    - declaration: DiscreteGeometry.AsymmetricCover.lower8_from7
+      file: DiscreteGeometry/AsymmetricCover.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG030/comparator.json
+    - declaration: DiscreteGeometry.AsymmetricCover.lower9_from7
+      file: DiscreteGeometry/AsymmetricCover.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG030/comparator.json
+    - declaration: DiscreteGeometry.AsymmetricCover.lower9_conditional
+      file: DiscreteGeometry/AsymmetricCover.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG030/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: Verified general rank and puncturing identities and integer weight-profile exclusions; independently searched for and verified witnesses and checked them with Lean.
+  notes: The author selected and directed the research. No AI system is credited as an author.
+fidelity:
+  divergences: >-
+    Words are represented by their actual finite supports, and the radius-two
+    condition is subset inclusion with size difference at most two. The general
+    puncturing theorem takes a uniform lower bound on each punctured coordinate
+    set. Smaller-length hypotheses in the stronger numerical bounds are explicit.
+    Exact minima at lengths 7 through 9 are outside the proved scope.
+review:
+  status: agent-reviewed
+  notes: Independent human mathematical review pending; no published-bound improvement claim.
+alignment:
+  statements:
+    - source: Theorem 1
+      lean: DiscreteGeometry.AsymmetricCover.rank_inequality
+      module: PaperFG030Challenge
+      status: proved
+    - source: Theorem 1
+      lean: DiscreteGeometry.AsymmetricCover.puncture_inequality
+      module: PaperFG030Challenge
+      status: proved
+    - source: Theorem 2
+      lean: DiscreteGeometry.AsymmetricCover.minimum3
+      module: PaperFG030Challenge
+      status: proved
+    - source: Theorem 2
+      lean: DiscreteGeometry.AsymmetricCover.minimum4
+      module: PaperFG030Challenge
+      status: proved
+    - source: Theorem 2
+      lean: DiscreteGeometry.AsymmetricCover.minimum5
+      module: PaperFG030Challenge
+      status: proved
+    - source: Theorem 2
+      lean: DiscreteGeometry.AsymmetricCover.minimum6
+      module: PaperFG030Challenge
+      status: proved
+    - source: Theorem 2
+      lean: DiscreteGeometry.AsymmetricCover.lower7_profile
+      module: PaperFG030Challenge
+      status: proved
+    - source: Theorem 2
+      lean: DiscreteGeometry.AsymmetricCover.lower8_profile
+      module: PaperFG030Challenge
+      status: proved
+    - source: Theorem 2
+      lean: DiscreteGeometry.AsymmetricCover.lower9_profile
+      module: PaperFG030Challenge
+      status: proved
+    - source: Theorem 2
+      lean: DiscreteGeometry.AsymmetricCover.upper7
+      module: PaperFG030Challenge
+      status: proved
+    - source: Theorem 2
+      lean: DiscreteGeometry.AsymmetricCover.upper8
+      module: PaperFG030Challenge
+      status: proved
+    - source: Theorem 2
+      lean: DiscreteGeometry.AsymmetricCover.upper9
+      module: PaperFG030Challenge
+      status: proved
+    - source: Theorem 2
+      lean: DiscreteGeometry.AsymmetricCover.lower8_from7
+      module: PaperFG030Challenge
+      status: proved
+    - source: Theorem 2
+      lean: DiscreteGeometry.AsymmetricCover.lower9_from7
+      module: PaperFG030Challenge
+      status: proved
+    - source: Theorem 2
+      lean: DiscreteGeometry.AsymmetricCover.lower9_conditional
+      module: PaperFG030Challenge
+      status: proved
