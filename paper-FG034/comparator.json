@@ -1,0 +1,32 @@
+{
+  "challenge_module": "PaperFG034Challenge",
+  "solution_module": "PaperFG034Solution",
+  "theorem_names": [
+    "DiscreteGeometry.RegulusCompletion.cutting_of_flags",
+    "DiscreteGeometry.RegulusCompletion.ruling_minimum",
+    "DiscreteGeometry.RegulusCompletion.optimal_completion_count"
+  ],
+  "definition_names": [
+    "DiscreteGeometry.RegulusCompletion.Index",
+    "DiscreteGeometry.RegulusCompletion.Vec",
+    "DiscreteGeometry.RegulusCompletion.Mat",
+    "DiscreteGeometry.RegulusCompletion.rep",
+    "DiscreteGeometry.RegulusCompletion.cross",
+    "DiscreteGeometry.RegulusCompletion.outer",
+    "DiscreteGeometry.RegulusCompletion.left",
+    "DiscreteGeometry.RegulusCompletion.right",
+    "DiscreteGeometry.RegulusCompletion.plane",
+    "DiscreteGeometry.RegulusCompletion.Cutting",
+    "DiscreteGeometry.RegulusCompletion.wholeLines",
+    "DiscreteGeometry.RegulusCompletion.missingLines",
+    "DiscreteGeometry.RegulusCompletion.extraPoints",
+    "DiscreteGeometry.RegulusCompletion.Normalized",
+    "DiscreteGeometry.RegulusCompletion.optimalCompletions"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

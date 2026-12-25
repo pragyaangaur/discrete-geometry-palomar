@@ -1,0 +1,44 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Lower bounds and equality structure for cutting completions of prescribed regulus lines}
+\author{Pragyaan Gaur}
+\begin{document}
+\begin{abstract}
+Let $r$ complete generator lines of one ruling of a hyperbolic quadric in $\mathrm{PG}(3,q)$ be prescribed. We prove that for $1\le r\le q$, any cutting completion requires at least $q+2-r$ further points. If at least two lines are prescribed and at least two are missing, equality forces a unique exterior point and one point on each missing generator, with the latter points determined by the exterior point. The actual coordinate subspaces, projective representatives, lower bound and equality structure are formalized in Lean.
+\end{abstract}
+\maketitle
+
+Let $K=\mathbb F_q$, and represent the points of $\mathrm{PG}(3,q)$ by nonzero $2\times2$ matrices up to scalar. The rank-one points form the hyperbolic quadric $Q$, whose two rulings consist of the lines
+\[
+ R_u=\{[uv^{\mathrm T}]:[v]\in\mathrm{PG}(1,q)\},\qquad
+ T_v=\{[uv^{\mathrm T}]:[u]\in\mathrm{PG}(1,q)\}.
+\]
+Here $u$ and $v$ are nonzero two-dimensional columns, and each index is taken projectively. Fix $r$ distinct lines $R_u$, write $J$ for their index set and $m=q+1-r$ for the number of missing lines. A cutting set meets each projective plane in a spanning set of that plane.
+
+\begin{theorem}\label{thm:lower}
+If $1\le r\le q$, a cutting set containing the $r$ prescribed complete ruling lines has at least $r(q+1)+m+1=rq+q+2$ points. In particular the three-line construction has lower bound $4q+2$ for every $q\ge3$.
+\end{theorem}
+\begin{proof}
+For a missing index $u$ and any index $v$ in the opposite ruling, the plane $H_{u,v}=\langle R_u,T_v\rangle$ must contain a point of the cutting set outside $T_v$. The prescribed lines meet $H_{u,v}$ only on $T_v$, so an extra point must satisfy this flag constraint.
+
+For a fixed $u$, an extra point $[M]$ outside $R_u$ can lie in at most one plane $H_{u,v}$: these are all $q+1$ planes through $R_u$. Indeed in coordinates $H_{u,v}$ is the vanishing of $u_\perp^{\mathrm T} Mv_\perp$, and $u_\perp^{\mathrm T}M\ne0$ if $M$ is outside $R_u$. Suppose there are at most $m$ extra points. Since $m<q+1$, each missing line $R_u$ must own at least one extra point, or its $q+1$ flag constraints could not be covered. The missing ruling lines are pairwise disjoint, so there must be precisely one extra point $P_u$ on each, with no other extras.
+
+Choose a missing index $u$ and let $v$ be the opposite ruling index of $P_u$; then $P_u\in T_v$. Every other extra $P_{u'}$ belongs to another line $R_{u'}$, so whenever it lies in $H_{u,v}$ it lies in $T_v$. The plane therefore meets the entire cutting set inside $T_v$, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:equality}
+Suppose $r\ge2$ and $m\ge2$. If a cutting completion has exactly $m+1$ extra points, those points consist of a single exterior point $X$ and one point $P_u$ on every missing generator $R_u$. For each missing $u$, $P_u$ is the intersection of $R_u$ with the unique opposite ruling line $T_v$ for which $X\in H_{u,v}$. Thus the entire equality configuration is determined by $X$ and the prescribed lines.
+\end{theorem}
+\begin{proof}
+Since $m+1<q+1$, the same counting argument forces an extra point on each missing $R_u$. Select one such $P_u$ for each, leaving one remaining extra $X$. Choose the opposite index $v$ for which $P_u\in T_v$. Every selected extra in $H_{u,v}$ belongs to $T_v$, including $P_u$. The required off-line point in this plane must therefore be $X$, so $X\in H_{u,v}\setminus T_v$.
+
+If $X$ lies on any line $R_a$, choose a missing index $u\ne a$, which is possible because $m\ge2$. Then $X\in H_{u,v}$ would imply $X\in T_v$, contradiction. Hence $X$ is exterior to the quadric. For each missing $u$, it determines exactly one plane $H_{u,v}$, as it is outside $R_u$. The corresponding point $P_u=R_u\cap T_v$ is unique. This proves the claimed necessity and determination.
+\end{proof}
+
+\paragraph{Context and formalization.} Contribution 24 concerns completing prescribed regulus lines, and Proposition 25.1 of Contribution 25 gives a cutting construction from three complete lines, an exterior point and $q-2$ further points on missing lines \cite{supplement}. Theorems~\ref{thm:lower} and~\ref{thm:equality} provide a general necessary lower bound and characterize the equality structure. The former matches that source construction for three lines. Its sufficiency for arbitrary prescribed families is a separate formalization target. In Lean the cutting predicate quantifies over every actual three-dimensional linear subspace of $(K^2)^2$ and asserts that its intersection with the finite set spans the subspace. Projective points are represented by vectors whose first nonzero coordinate in row-major order is one. The principal declarations \texttt{ruling\_lower}, \texttt{three\_ruling\_lower} and \texttt{ruling\_equality\_normalized} verify the bounds and equality statement, including distinctness and cardinalities of the prescribed ruling points, flag incidence, and uniqueness of the projective intersections. The lower bound even holds for arbitrary representative sets containing the specified vectors. Independent human mathematical and literature-priority review remain pending.
+
+\begin{thebibliography}{1}
+\bibitem{supplement} S. Kurz et al., \emph{Forty-Two Problems in Finite Geometry and Codes}, research supplement, Contributions 24 and 25, 2026.
+\end{thebibliography}
+\end{document}

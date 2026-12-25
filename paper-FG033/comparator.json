@@ -1,0 +1,31 @@
+{
+  "challenge_module": "PaperFG033Challenge",
+  "solution_module": "PaperFG033Solution",
+  "theorem_names": [
+    "DiscreteGeometry.RegulusCompletion.ruling_lower",
+    "DiscreteGeometry.RegulusCompletion.three_ruling_lower",
+    "DiscreteGeometry.RegulusCompletion.ruling_equality_normalized"
+  ],
+  "definition_names": [
+    "DiscreteGeometry.RegulusCompletion.Index",
+    "DiscreteGeometry.RegulusCompletion.Vec",
+    "DiscreteGeometry.RegulusCompletion.Mat",
+    "DiscreteGeometry.RegulusCompletion.rep",
+    "DiscreteGeometry.RegulusCompletion.cross",
+    "DiscreteGeometry.RegulusCompletion.outer",
+    "DiscreteGeometry.RegulusCompletion.left",
+    "DiscreteGeometry.RegulusCompletion.right",
+    "DiscreteGeometry.RegulusCompletion.plane",
+    "DiscreteGeometry.RegulusCompletion.Cutting",
+    "DiscreteGeometry.RegulusCompletion.wholeLines",
+    "DiscreteGeometry.RegulusCompletion.missingLines",
+    "DiscreteGeometry.RegulusCompletion.extraPoints",
+    "DiscreteGeometry.RegulusCompletion.Normalized"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

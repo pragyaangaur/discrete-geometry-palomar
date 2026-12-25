@@ -29,5 +29,7 @@ Standalone statement surfaces and complete Lean developments for principal resul
 - [FG029 — Minimum sizes of affinely spanning binary hyperplane avoiders](paper-FG029/formalization.yaml) ([manuscript](paper-FG029/paper.pdf))
 - [FG030 — Formal weight-profile bounds and small binary asymmetric covering codes](paper-FG030/formalization.yaml) ([manuscript](paper-FG030/paper.pdf))
 - [FG031 — Rank-metric extension at the field-size column-span boundary](paper-FG031/formalization.yaml) ([manuscript](paper-FG031/paper.pdf))
+- [FG033 — Lower bounds and equality structure for cutting completions of prescribed regulus lines](paper-FG033/formalization.yaml) ([manuscript](paper-FG033/paper.pdf))
+- [FG034 — Exact minimum cutting completions of prescribed regulus lines](paper-FG034/formalization.yaml) ([manuscript](paper-FG034/paper.pdf))
 
 Each selected result has independent Mathlib-only Challenge declarations and a Solution linked to the full ported proof. Challenge placeholders are intentional. The papers and formalizations await independent mathematical review.

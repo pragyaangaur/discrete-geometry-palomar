@@ -1,0 +1,56 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact minimum cutting completions of prescribed regulus lines}
+\author{Pragyaan Gaur}
+\begin{document}
+\begin{abstract}
+For $3\le r\le q$ prescribed complete generator lines of one ruling of a hyperbolic quadric in $\mathrm{PG}(3,q)$, the minimum size of a cutting completion is $rq+q+2$. When $3\le r\le q-1$, precisely $q(q^2-1)$ distinct cutting completions attain this minimum, independently of the prescribed line configuration. We prove sufficiency of the special quadric flag conditions by a bilinear-form argument and use the equality structure from earlier work to count the completions. All results are fully formalized in Lean.
+\end{abstract}
+\maketitle
+
+Use the matrix model of $\mathrm{PG}(3,q)$ over $K=\mathbb F_q$. The quadric consists of projective rank-one matrices $[uv^{\mathrm T}]$. Its two rulings are denoted $R_u$ and $T_v$, with $u,v\in\mathrm{PG}(1,q)$. The plane through $R_u$ and $T_v$ is denoted $H_{u,v}$. A cutting set meets every plane in a set spanning the plane. Let $J$ be a prescribed subset of the first ruling of size $r$, with $m=q+1-r$ missing lines.
+
+\begin{lemma}\label{lem:flags}
+A point set containing three complete lines of one ruling is cutting if it meets each $H_{u,v}$ outside $T_v$.
+\end{lemma}
+\begin{proof}
+Suppose that a plane $H$ does not meet the point set in a spanning set of $H$. Choose linear forms $f,g$ on the four-dimensional matrix space with $H=\ker f$, $f\ne0$, and $g$ vanishing on every point of the set in $H$ but not on all of $H$. Thus $f,g$ are independent. Write $F(u),G(u)$ for the coefficient rows of the restrictions of $f,g$ to matrices $uv^{\mathrm T}$, so $f(uv^{\mathrm T})=F(u)v$ and similarly for $g$; the two row maps are linear in $u$.
+
+For each of the three prescribed indices $u$, every projective vector $v$ with $F(u)v=0$ also satisfies $G(u)v=0$. Hence $F(u)$ and $G(u)$ are proportional, in the sense that their two-by-two determinant vanishes. This determinant is a homogeneous quadratic in $u$. To see directly that its vanishing at three distinct projective points implies identically zero, take the first two representatives as a basis. If their determinant evaluations are zero, only the mixed coefficient remains. The third representative has both coordinates nonzero in that basis, forcing the mixed coefficient to vanish as well. Thus $\det(F(u),G(u))=0$ for all $u$.
+
+Let $A,B$ be the values of $F$ at a basis and $C,D$ the corresponding values of $G$. The relations are $\det(A,C)=\det(B,D)=0$ and $\det(A,D)+\det(B,C)=0$. If $A,B$ are independent, write $C=cA,D=dB$; the mixed relation forces $c=d$, contradicting independence of $f,g$. Otherwise $A,B$ span a nonzero line, and the same relations show that $C,D$ belong to that line: if $A\ne0$ use the two relations involving $A$, and if $A=0$ use $B$. Therefore all four rows are multiples of a fixed nonzero row annihilating some projective vector $v$.
+
+Writing $v_\perp$ for a nonzero perpendicular vector, both forms factor through the map $M\mapsto Mv_\perp$. Their resulting two coefficient rows are independent. As $f\ne0$, its kernel is $H_{u,v}$ for some $u$, and the common kernel of $f$ and $g$ is exactly the vector line-space of $T_v$. By hypothesis the point set contains some $M$ in $H_{u,v}$ outside $T_v$. But $f(M)=g(M)=0$, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:min}
+For $3\le r\le q$, the minimum cardinality of a cutting set containing any prescribed $r$ complete generator lines of one ruling is $rq+q+2$.
+\end{theorem}
+\begin{proof}
+The lower bound $r(q+1)+m+1$ is the general ruling lower bound from \cite{lower}. Choose any exterior point $X$ of the quadric. For every missing line $R_u$, let $v(u)$ be the unique opposite ruling index with $X\in H_{u,v(u)}$, and put $P_u=R_u\cap T_{v(u)}$. The set consisting of the prescribed lines, $X$, and all the $P_u$ has size $r(q+1)+1+m$.
+
+For every $H_{u,v}$, if $u\in J$ then a point on the complete line $R_u$ outside $T_v$ suffices. If $u\notin J$ and $v\ne v(u)$, the point $P_u$ lies in $H_{u,v}$ outside $T_v$. If $v=v(u)$, the exterior point $X$ lies in $H_{u,v}$ outside $T_v$. Lemma~\ref{lem:flags} proves the cutting property. Thus every exterior point gives a minimum completion.
+\end{proof}
+
+\begin{theorem}\label{thm:count}
+For $3\le r\le q-1$, exactly $q(q^2-1)$ distinct cutting sets of minimum size contain the prescribed complete lines.
+\end{theorem}
+\begin{proof}
+By the equality characterization in \cite{lower}, since at least two lines are missing, every minimum completion contains exactly one exterior point and is uniquely determined by it, with the missing-line points as in Theorem~\ref{thm:min}. Conversely, every exterior point gives a minimum completion. Thus the map from exterior points to minimum completions is bijective.
+
+For an elementary count, normalize the first nonzero coordinate of a matrix to one in row-major order. An exterior matrix is invertible. Its first row cannot be zero. If its first entry is one, it has the unique form
+\[
+ \begin{pmatrix}1&b\\c&bc+t\end{pmatrix},\qquad b,c\in K,\quad t\in K^\times,
+\]
+giving $q^2(q-1)$ points. Otherwise its first row is $(0,1)$, and the form is $\left(\begin{smallmatrix}0&1\\c&d\end{smallmatrix}\right)$ with $c\ne0$, giving $q(q-1)$ points. Their sum is $q(q+1)(q-1)$.
+\end{proof}
+
+\paragraph{Verification and context.} The Lean development defines cutting with every actual three-dimensional linear subspace, uses actual normalized matrix representatives, verifies the bilinear-form determinant relation on three projective directions, and proves the special-flag sufficiency criterion \texttt{cutting\_of\_flags}. It then constructs the exterior-point completion, proves the exact minimum \texttt{ruling\_minimum}, and counts the two disjoint normal forms for exterior points. The principal declaration \texttt{optimal\_completion\_count} verifies the bijection and exact cardinality of the finite family of all normalized minimum cutting sets containing any prescribed admissible ruling subset. An independent literal projective-plane check verifies the exterior-induced constructions for $q=3,5,7$ and all $3\le r\le q$. The count theorem does not address the single-missing-line case $r=q$. Contribution 24 of the research supplement studies regulus completions, and its Contribution 25 gives the three-line construction of size $4q+2$ \cite{supplement}. The exact count here concerns labeled point sets with a fixed prescribed ruling subset. Literature priority and independent human review remain pending.
+
+\begin{thebibliography}{2}
+\bibitem{lower} P. Gaur, Lower bounds and equality structure for cutting completions of prescribed regulus lines, FG033, 2026.
+\bibitem{supplement} S. Kurz et al., \emph{Forty-Two Problems in Finite Geometry and Codes}, research supplement, Contributions 24 and 25, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: Exact minimum cutting completions of prescribed regulus lines
+  description: >-
+    For at least three but not all prescribed lines of one ruling, the exact minimum is rq+q+2. If at least two lines are missing, exactly q(q^2-1) distinct normalized minimum completions exist for every fixed prescribed subset.
+  authors: [Pragyaan Gaur]
+  responsible_maintainers: [Pragyaan Gaur]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: [51E20, 51E21]
+sources:
+  - title: Exact minimum cutting completions of prescribed regulus lines
+    authors: [Pragyaan Gaur]
+    type: paper
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG034/paper.pdf
+    location: Main results
+    relationship: formalizes
+    author_endorsement: participated
+related_formalizations: []
+status:
+  scope: For at least three but not all prescribed lines of one ruling, the exact minimum is rq+q+2. If at least two lines are missing, exactly q(q^2-1) distinct normalized minimum completions exist for every fixed prescribed subset.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DiscreteGeometry.RegulusCompletion.cutting_of_flags
+      file: DiscreteGeometry/RegulusSufficiency.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG034/comparator.json
+    - declaration: DiscreteGeometry.RegulusCompletion.ruling_minimum
+      file: DiscreteGeometry/RegulusSufficiency.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG034/comparator.json
+    - declaration: DiscreteGeometry.RegulusCompletion.optimal_completion_count
+      file: DiscreteGeometry/RegulusSufficiency.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG034/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: Independently developed the mathematical proof, checked its complete Lean implementation, and prepared separate challenge and solution surfaces.
+  notes: The author selected and directed the research. No AI system is credited as an author.
+fidelity:
+  divergences: >-
+    The matrix space is represented as two rows of two field coordinates.
+    The cutting predicate quantifies over every actual three-dimensional
+    submodule. Projective points use first-nonzero-coordinate normalization.
+    Ruling lines are indexed by normalized projective pairs of type Option K.
+review:
+  status: agent-reviewed
+  notes: Independent human mathematical and literature-priority review pending.
+alignment:
+  statements:
+    - source: Main results
+      lean: DiscreteGeometry.RegulusCompletion.cutting_of_flags
+      module: PaperFG034Challenge
+      status: proved
+    - source: Main results
+      lean: DiscreteGeometry.RegulusCompletion.ruling_minimum
+      module: PaperFG034Challenge
+      status: proved
+    - source: Main results
+      lean: DiscreteGeometry.RegulusCompletion.optimal_completion_count
+      module: PaperFG034Challenge
+      status: proved
