@@ -15,7 +15,7 @@ sources:
   - title: Lower bounds and equality structure for cutting completions of prescribed regulus lines
     authors: [Pragyaan Gaur]
     type: paper
-    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG033/paper.pdf
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/443de5132fa0ad20483a43f55b2ecdfdf00893b4/paper-FG033/paper.pdf
     location: Main results
     relationship: formalizes
     author_endorsement: participated
