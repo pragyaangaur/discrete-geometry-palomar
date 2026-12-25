@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: The exact rank-two saturation minimum in degree five
+  description: >-
+    For every finite degree-five field extension, all rank-two saturating base-field subspaces of the ternary ambient space have dimension at least five, and one with dimension five and exact covering rank two exists. The binary and nonbinary lower bounds are separate declarations.
+  authors: [Pragyaan Gaur]
+  responsible_maintainers: [Pragyaan Gaur]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: [51E20, 94B05]
+sources:
+  - title: The exact rank-two saturation minimum in degree five
+    authors: [Pragyaan Gaur]
+    type: paper
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG037/paper.pdf
+    location: Theorems 1 and 2
+    relationship: formalizes
+    author_endorsement: participated
+related_formalizations: []
+status:
+  scope: For every finite degree-five field extension, all rank-two saturating base-field subspaces of the ternary ambient space have dimension at least five, and one with dimension five and exact covering rank two exists. The binary and nonbinary lower bounds are separate declarations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DiscreteGeometry.SaturationLower.binary_lower
+      file: DiscreteGeometry/SaturationLower.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG037/comparator.json
+    - declaration: DiscreteGeometry.SaturationLower.nonbinary_lower
+      file: DiscreteGeometry/SaturationLower.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG037/comparator.json
+    - declaration: DiscreteGeometry.SaturationLower.saturation_exact
+      file: DiscreteGeometry/SaturationLower.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG037/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: Independently developed an elementary incidence proof of the lower bound, checked its complete Lean implementation, and prepared separate challenge and solution surfaces.
+  notes: The author selected and directed the research. No AI system is credited as an author.
+fidelity:
+  divergences: >-
+    Finite fields are represented by field and algebra typeclasses. The
+    underlying subspaces are actual Lean submodules, with projective points
+    and secants represented using the mathlib projectivization and finite
+    sets. The exact minimum theorem combines existence and the universal
+    lower bound.
+review:
+  status: agent-reviewed
+  notes: Independent human mathematical and literature-priority review pending.
+alignment:
+  statements:
+    - source: Theorems 1 and 2
+      lean: DiscreteGeometry.SaturationLower.binary_lower
+      module: PaperFG037Challenge
+      status: proved
+    - source: Theorems 1 and 2
+      lean: DiscreteGeometry.SaturationLower.nonbinary_lower
+      module: PaperFG037Challenge
+      status: proved
+    - source: Theorems 1 and 2
+      lean: DiscreteGeometry.SaturationLower.saturation_exact
+      module: PaperFG037Challenge
+      status: proved

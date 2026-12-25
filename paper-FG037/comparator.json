@@ -1,0 +1,20 @@
+{
+  "challenge_module": "PaperFG037Challenge",
+  "solution_module": "PaperFG037Solution",
+  "theorem_names": [
+    "DiscreteGeometry.SaturationLower.binary_lower",
+    "DiscreteGeometry.SaturationLower.nonbinary_lower",
+    "DiscreteGeometry.SaturationLower.saturation_exact"
+  ],
+  "definition_names": [
+    "DiscreteGeometry.SaturationFive.RankTwoSaturating",
+    "DiscreteGeometry.SaturationFive.RankOneSaturating",
+    "DiscreteGeometry.SaturationLower.V"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

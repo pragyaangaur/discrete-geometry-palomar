@@ -1,0 +1,61 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The exact rank-two saturation minimum in degree five}
+\author{Pragyaan Gaur}
+\begin{document}
+\begin{abstract}
+We prove that the minimum base-field dimension of a rank-two saturating system in a ternary space over the field of order $q^5$ equals five for every prime power $q$. A previously established uniform construction supplies the upper bound. We give a self-contained projective incidence proof of the lower bound, including an elementary binary argument based on the overlap of secant lines through a fixed secant. The exact result is fully verified in Lean over arbitrary finite fields and actual subspaces.
+\end{abstract}
+\maketitle
+Let $K$ be the field of order $q$ and $F$ its extension of degree five and let $U$ be a $K$-linear subspace of $F^3$ such that every vector is a sum of at most two $F$-multiples of vectors in $U$. Its projective image $S$ consists of all one-dimensional $F$-subspaces containing a nonzero vector of $U$. Let $\mathcal L$ be the family of secants to $S$, that is, the projective lines containing at least two distinct points of $S$. The union of $S$ and these secants is the whole plane $\mathrm{PG}(2,q^5)$: two nonproportional vectors of $U$ determine a secant, and proportional vectors cover only their common point.
+
+Every secant through distinct $K$-system representatives $u,v$ contains the $q+1$ distinct points represented by $v$ and by $u+tv$ for $t\in K$. All belong to $S$. Furthermore
+\[
+ |S|\le (q^d-1)/(q-1),
+\]
+where $d=\dim_K U$, since the map from the projectivization of $U$ over $K$ onto $S$ is surjective. Distinct projective lines intersect in exactly one point. Consequently, writing $s=|S|$ and $\ell=|\mathcal L|$, the ordered pairs of distinct points of $S$ inside different secants are disjoint, giving
+\begin{equation}\label{pair}
+ q(q+1)\ell\le s(s-1).
+\end{equation}
+
+\begin{theorem}\label{minimum}
+For every prime power $q$, any rank-two saturating $K$-subspace of $F^3$ has dimension at least five.
+\end{theorem}
+\begin{proof}
+Suppose $\dim_K U\le4$. First let $q\ge3$. Then
+$s\le q^3+q^2+q+1=(q+1)(q^2+1)$, so by \eqref{pair},
+\[
+ \ell\le(q^2+1)(q^2+q+1)\le2q^4.
+\]
+We also have $s\le q^4$. A secant has $q^5+1$ points, of which at least $q+1$ are in $S$. It supplies at most $q^5$ points outside $S$. Thus the total number covered is at most $q^4+2q^9$. Since $q\ge3$, this is at most $q^{10}$, strictly below the plane size $q^{10}+q^5+1$. This is a contradiction.
+
+Now let $q=2$. The plane has 1057 points, each line has 33, and $s\le15$. Each secant contains at least three points of $S$. Equation~\eqref{pair} gives $6\ell\le210$ and hence $\ell\le35$. If $\ell\le34$, at most $15+34\cdot30=1035$ points can be covered, below 1057. Hence $\ell=35$. In this case every secant contains exactly three points of $S$. Indeed a line containing four or more would supply at least 12 ordered pairs, while the other 34 secants supply at least six each, exceeding 210.
+
+Fix one secant $L_0$. For a point $p\in S\cap L_0$, there are at most six other secants through $p$. Every such secant contains at least two further points of $S$ outside $L_0$, and these pairs of further points are disjoint across the secants through $p$. There are at most 12 points of $S$ outside $L_0$. Since $|S\cap L_0|=3$, at most 18 of the remaining 34 secants intersect $L_0$ in $S$. At least 16 must intersect $L_0$ outside $S$.
+
+We start with $S\cup L_0$, which has at most $15+33-3=45$ points. An additional secant contributes at most 30 points outside this union. Those meeting $L_0$ outside $S$ contribute at most 29, as their exterior intersection with $L_0$ is already counted. The entire covering therefore has at most
+\[
+ 45+18\cdot30+16\cdot29=1049<1057
+\]
+points. This final contradiction proves the lower bound also for $q=2$.
+\end{proof}
+
+\begin{theorem}\label{exact}
+For every prime power $q$, $s_{|F|/q}(3,2)=5$. In particular the original binary question has the answer $s_{32/2}(3,2)=5$.
+\end{theorem}
+\begin{proof}
+The upper bound is the construction $U=(K+K\alpha)\times(K+K\alpha)\times K$ in \cite{upper}, where $\alpha$ is a primitive element of the degree-five extension. That construction has dimension five, covers every vector using two $F$-multiples and fails to cover some vector using a single multiple. Theorem~\ref{minimum} applies to every subspace giving the two-multiple covering.
+\end{proof}
+
+\paragraph{Verification and provenance.}
+The Lean module \texttt{SaturationLower.lean} defines the projective image of an actual base-field submodule of $F^3$ and the family of actual two-dimensional $F$-subspace secants. It checks their cardinalities, unique intersections, the covering implication, the ordered-pair bound and the binary overlap obstruction. The declarations \texttt{binary\_lower} and \texttt{nonbinary\_lower} verify both cases of Theorem~\ref{minimum}. The principal theorem \texttt{saturation\_exact} combines them with the fully formalized upper construction to prove the exact minimum in every degree-five finite extension. Bartoli, Borello and Marino \cite{BBM} give the published bounds for the parameter, and the original binary question is recorded in Contribution 26 of the research supplement \cite{Kurz}. The present lower argument is independent and includes an explicit elementary proof for the binary case. Comprehensive literature priority and independent human review remain pending.
+
+\begin{thebibliography}{9}
+\bibitem{upper} P. Gaur, A five-dimensional rank-two saturating system in every degree-five finite field extension, FG036, 2026.
+\bibitem{BBM} D. Bartoli, M. Borello and G. Marino, Saturating linear sets of minimal rank, \emph{Finite Fields Appl.} 95 (2024), 102390. \href{https://arxiv.org/abs/2306.17081}{arXiv:2306.17081}.
+\bibitem{Kurz} S. Kurz et al., \emph{Forty-Two Problems in Finite Geometry and Codes}, research supplement, Contribution 26, pp. 133--134, 2026.
+\end{thebibliography}
+\end{document}
