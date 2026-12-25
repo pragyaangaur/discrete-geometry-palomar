@@ -1,0 +1,121 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title[Special-direction minima in the affine plane of order thirteen]{Exact special-direction minima for 26 and 39 points in the affine plane of order thirteen}
+\author{Pragyaan Gaur}
+\begin{document}
+\begin{abstract}
+For a subset of $\mathrm{AG}(2,13)$ with 26 or 39 points that is not a union of full parallel lines, we prove that the minimum number of special directions is respectively seven and six. Both lower bounds follow from a finite-difference reduction of the parallel-line profiles, small centered polynomial enumerations and incidence counting. A common-center argument rules out five special directions at size 39. A new explicit 39-point construction attains six. The complete statements are formalized in Lean.
+\end{abstract}
+\maketitle
+
+Write $K=\mathbb F_{13}$, and identify the 14 directions with $K\cup\{\infty\}$. We use linear forms $L_d(x,y)=y-dx$ for finite $d$ and $L_\infty(x,y)=x$. Given $S\subseteq K^2$ of size $13n$, put
+\[
+ c_d(t)=|\{p\in S:L_d(p)=t\}|\qquad(t\in K).
+\]
+A direction is special if $c_d$ is not the constant $n$. Denote the set of special directions by $T$ and its size by $k$. A direction in which every count is zero or thirteen describes a union of full parallel lines; we exclude such sets. Contribution 04 of the research supplement \cite{Kurz} records a gap between six and seven special directions for $n=2$, and a lower bound of five for $n=3$, with sharpness open. We settle both minima.
+
+\begin{theorem}\label{main}
+Among subsets of $K^2$ that are not unions of full parallel lines, the minimum number of special directions is seven for sets of size 26, and six for sets of size 39.
+\end{theorem}
+
+\section{Profiles from finite differences}
+The line counts satisfy $0\le c_d(t)\le13$ and $\sum_{t\in K}c_d(t)=13n$. Every distinct pair of points determines one direction, while each point contributes to its own 14 lines. Consequently,
+\begin{align}
+\sum_d c_d(L_d(p))&=13n+13\,1_S(p),\label{recon}\\
+\sum_d\sum_t c_d(t)^2&=13n(13n+13).\label{pair}
+\end{align}
+Subtracting the ordinary profiles from \eqref{recon} gives
+\begin{equation}\label{special}
+\sum_{d\in T}c_d(L_d(p))=(k-1)n+13\,1_S(p).
+\end{equation}
+For $k=0$ the reconstruction is impossible when $n=2$ or three, and for $k=1$ the sole special profile consists entirely of zeros and thirteens, an excluded union of parallel lines.
+
+\begin{lemma}\label{degree}
+For $2\le k\le6$, every special profile reduced modulo 13 is a nonconstant polynomial function of degree at most four. If $k\le5$, its degree is at most three.
+\end{lemma}
+\begin{proof}
+Let $f_d(t)=c_d(t)$ in $K$. Equation~\eqref{special} says $\sum_{d\in T}f_d(L_d(p))$ is constant over $K^2$. Fix $d\in T$. For each $e\in T\setminus\{d\}$, choose $v_e$ with $L_e(v_e)=0$ and $L_d(v_e)=1$. Such a vector exists since the forms are independent. Apply the $k-1$ difference operators $\Delta_{v_e}:g(p)\mapsto g(p+v_e)-g(p)$ to the equation. The differences commute; each summand other than $d$ is killed by one factor. The surviving term is $\Delta_1^{k-1} f_d(L_d(p))$, and it vanishes at every $p$. Surjectivity of $L_d$ gives $\Delta_1^{k-1} f_d=0$.
+
+Since $k-1\le5$, we have $\Delta_1^5 f_d=0$. The fifth difference gives the recurrence
+\[
+ f(t+5)-5f(t+4)+10f(t+3)-10f(t+2)+5f(t+1)-f(t)=0.
+\]
+The five consecutive values at $0,1,2,3,4$ uniquely determine all 13 values, and the interpolating quartic satisfies the same recurrence. Thus $f_d$ is a polynomial of degree at most four. When $k\le5$ the fourth difference also vanishes, so its quartic coefficient is zero because $4!\ne0$ in $K$.
+
+Finally, a constant nonzero field-valued profile would give constant integer counts, necessarily $n$, hence would be ordinary. A zero field profile has only integer counts zero or thirteen, contrary to the exclusion of full parallel-line unions.
+\end{proof}
+
+\section{Finite polynomial profiles}
+For a polynomial function $f$ let $[f(t)]$ be its integer representative in $\{0,\ldots,12\}$. The following finite facts are checked directly over $K$.
+\begin{itemize}
+\item Every nonconstant polynomial of degree at most two has $\sum_t[f(t)]>39$.
+\item If a nonconstant cubic has $\sum_t[f(t)]\le39$, then the sum is 39, the sum of squared representatives is 195, and after translating the argument the polynomial is $a t^3+b$, with $a\ne0$ and $b\in\{3,9\}$.
+\item A quartic with nonzero leading coefficient and $\sum_t[f(t)]\le26$ has representative sum 26 and squared sum 104.
+\end{itemize}
+Only centered polynomials need be enumerated: translation eliminates the coefficient of degree one less than the leading term and preserves the multiset of values. Thus the checks run over quadratics, centered cubics and centered quartics. There are eight eligible centered cubics at size 39 and nine eligible centered quartics at size 26. These bounded enumerations are kernel-verified, and an independent Python implementation checks the same tables.
+
+The representative sum is never greater than the corresponding integer count sum. In all eligible cases it equals that sum, so each count is exactly its representative, rather than thirteen at a zero.
+
+\section{The minimum at 26 points}
+For $n=2$ suppose $2\le k\le6$. Lemma~\ref{degree} and the polynomial facts show that all special profiles are quartics with squared count sum 104. Each ordinary profile has squared sum $13\cdot 2^2=52$. Therefore \eqref{pair} requires
+\[
+ 104k+52(14-k)=26\cdot39,
+ \qquad\text{or}\qquad 52k=286,
+\]
+impossible for any integer $k$. Thus at least seven directions are special.
+
+The 26-point source witness \cite{Kurz}, encoded by $13x+y$, is
+\[
+\begin{gathered}
+1,3,13,14,15,20,27,29,31,37,41,43,52,\\
+55,69,79,83,85,86,107,111,113,124,125,134,141.
+\end{gathered}
+\]
+Its seven special directions are $0,1,4,5,9,12,\infty$, and it is not a union of parallel full lines.
+
+\section{The minimum at 39 points}
+For $n=3$ suppose $2\le k\le5$. Every special profile is a cubic with squared sum 195, while each ordinary profile contributes 117. Equation~\eqref{pair} gives
+\[
+ 195k+117(14-k)=39\cdot52,
+\]
+so $k=5$. The cubic profiles have the form
+\[
+ f_d(t)=a_d(t-u_d)^3+b_d,\qquad a_d\ne0,\quad b_d\in\{3,9\}.
+\]
+We show that the five center lines $L_d(p)=u_d$ pass through a common point.
+
+Choose $p_0$ where any two center lines meet and put $z_d=u_d-L_d(p_0)$. Reducing \eqref{special} modulo 13 at $p_0+p$, $p_0-p$ and $p_0$, then adding the first two identities and subtracting twice the third, gives
+\[
+ \sum_{d\in T}a_d z_d L_d(p)^2=0\qquad(p\in K^2),
+\]
+after dividing by $-6$. The two coefficients belonging to the chosen center lines vanish. Polarization gives
+\[
+ \sum_{d\in T}a_d z_d L_d(p)L_d(q)=0\qquad(p,q\in K^2).
+\]
+Fix one of the other three directions $d$ and denote the remaining two by $e$ and $f$. Choose $p$ with $L_e(p)=0$, $L_d(p)=1$, and $q$ with $L_f(q)=0$, $L_d(q)=1$. The relation reduces to $a_d z_d=0$, hence $z_d=0$. This works for all three directions, proving concurrency.
+
+Evaluate \eqref{special} modulo 13 at $p_0$. We get $\sum_{d\in T}b_d=12$. If $j$ of the five constants are nine, the sum equals $15+6j$ modulo 13. Thus $j\equiv6\pmod{13}$, impossible for $0\le j\le5$. At least six special directions are necessary.
+
+A new witness attaining six is the following 39-point set, again encoded by $13x+y$:
+\[
+\begin{gathered}
+0,3,10,13,15,23,26,29,38,41,42,51,52,\\
+55,57,67,70,74,80,85,89,93,97,102,108,112,\\
+115,117,125,127,131,140,141,143,144,153,156,159,167.
+\end{gathered}
+\]
+Its special directions are exactly $0,1,2,3,4,5$. No direction consists only of full and empty lines. This completes Theorem~\ref{main}.
+
+\paragraph{Discovery and verification.}
+The new 39-point witness was found by enumerating centered quartic profiles of sum 39 and reconstructing the point set using six special directions. The leading quartic coefficients satisfy a homogeneous Vandermonde relation, and the lower coefficients and squared-moment sums are joined by a small meet-in-the-middle enumeration. An independent verifier checks the polynomial tables and all 14 directions directly.
+
+The Lean modules \texttt{SpecialDirections.lean} and \texttt{SpecialDirectionProfiles.lean} formalize the actual affine plane and line counts, the two reconstruction identities, finite differences and interpolation, kernel-checked centered polynomial enumerations, the common-center argument, and both concrete witnesses and lower bounds. The principal declarations \texttt{exact26\_no\_parallel} and \texttt{exact39\_no\_parallel} contain both attainment and the universal lower bounds. No classification of equivalence classes is asserted. Comprehensive literature priority and independent human review remain pending.
+
+\begin{thebibliography}{9}
+\bibitem{Kurz} S. Kurz et al., \emph{Forty-Two Problems in Finite Geometry and Codes}, research supplement, Contribution 04, pp. 23--24, 2026.
+\end{thebibliography}
+\end{document}

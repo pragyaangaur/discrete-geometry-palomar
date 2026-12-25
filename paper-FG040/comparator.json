@@ -1,0 +1,24 @@
+{
+  "challenge_module": "PaperFG040Challenge",
+  "solution_module": "PaperFG040Solution",
+  "theorem_names": [
+    "DiscreteGeometry.SpecialDirections.exact26_no_parallel",
+    "DiscreteGeometry.SpecialDirections.exact39_no_parallel"
+  ],
+  "definition_names": [
+    "DiscreteGeometry.SpecialDirections.K",
+    "DiscreteGeometry.SpecialDirections.Point",
+    "DiscreteGeometry.SpecialDirections.Dir",
+    "DiscreteGeometry.SpecialDirections.form",
+    "DiscreteGeometry.SpecialDirections.counts",
+    "DiscreteGeometry.SpecialDirections.profile",
+    "DiscreteGeometry.SpecialDirections.special",
+    "DiscreteGeometry.SpecialDirections.ParallelUnion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

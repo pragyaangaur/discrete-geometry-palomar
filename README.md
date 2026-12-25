@@ -36,5 +36,6 @@ Standalone statement surfaces and complete Lean developments for principal resul
 - [FG037 — The exact rank-two saturation minimum in degree five](paper-FG037/formalization.yaml) ([manuscript](paper-FG037/paper.pdf))
 - [FG038 — Sharpness of the column-span threshold for kernel- and image-preserving rank-metric maps](paper-FG038/formalization.yaml) ([manuscript](paper-FG038/paper.pdf))
 - [FG039 — All perfect radius-one lengths for binary two-by-two sum-rank blocks](paper-FG039/formalization.yaml) ([manuscript](paper-FG039/paper.pdf))
+- [FG040 — Exact special-direction minima for 26 and 39 points in the affine plane of order thirteen](paper-FG040/formalization.yaml) ([manuscript](paper-FG040/paper.pdf))
 
 Each selected result has independent Mathlib-only Challenge declarations and a Solution linked to the full ported proof. Challenge placeholders are intentional. The papers and formalizations await independent mathematical review.

@@ -1,0 +1,63 @@
+version: v0.4
+project:
+  name: Exact special-direction minima for 26 and 39 points in the affine plane of order thirteen
+  description: >-
+    For subsets of AG(2,13) with 26 or 39 points, excluding unions of full parallel lines, the exact minimum numbers of special directions are seven and six, respectively.
+  authors: [Pragyaan Gaur]
+  responsible_maintainers: [Pragyaan Gaur]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: [51E20, 05B25]
+sources:
+  - title: Exact special-direction minima for 26 and 39 points in the affine plane of order thirteen
+    authors: [Pragyaan Gaur]
+    type: paper
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG040/paper.pdf
+    location: Theorem 1
+    relationship: formalizes
+    author_endorsement: participated
+related_formalizations: []
+status:
+  scope: For subsets of AG(2,13) with 26 or 39 points, excluding unions of full parallel lines, the exact minimum numbers of special directions are seven and six, respectively.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DiscreteGeometry.SpecialDirections.exact26_no_parallel
+      file: DiscreteGeometry/SpecialDirections.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG040/comparator.json
+    - declaration: DiscreteGeometry.SpecialDirections.exact39_no_parallel
+      file: DiscreteGeometry/SpecialDirections.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG040/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: Derived the finite-difference profile reduction and incidence lower bounds, constructed the explicit 39-point witness, developed and checked the complete Lean proofs, and prepared independent challenge and solution modules.
+  notes: The author selected and directed the research. No AI system is credited as an author.
+fidelity:
+  divergences: >-
+    Affine points are pairs of elements of ZMod 13. Directions are the
+    finite slopes and the vertical direction, encoded by Option. The
+    excluded sets are precisely unions of actual full parallel fibers.
+review:
+  status: agent-reviewed
+  notes: Independent human mathematical and literature-priority review pending.
+alignment:
+  statements:
+    - source: Theorem 1
+      lean: DiscreteGeometry.SpecialDirections.exact26_no_parallel
+      module: PaperFG040Challenge
+      status: proved
+    - source: Theorem 1
+      lean: DiscreteGeometry.SpecialDirections.exact39_no_parallel
+      module: PaperFG040Challenge
+      status: proved
