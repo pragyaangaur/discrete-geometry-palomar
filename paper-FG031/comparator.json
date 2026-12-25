@@ -1,0 +1,14 @@
+{
+  "challenge_module": "PaperFG031Challenge",
+  "solution_module": "PaperFG031Solution",
+  "theorem_names": [
+    "DiscreteGeometry.RankMetricExtension.extension_column_span_le_field"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

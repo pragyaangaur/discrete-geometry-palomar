@@ -1,0 +1,48 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Rank-metric extension at the field-size column-span boundary}
+\author{Pragyaan Gaur}
+\begin{document}
+\begin{abstract}
+Let $K$ be a finite field of order $q>2$. We prove that a linear map on a rank-one-generated matrix code preserving every kernel and image extends by invertible left composition whenever the generating column span has dimension at most $q$. This includes the boundary dimension $q$, where kernel preservation alone is insufficient. The proof uses the structure of a covering family of $q+1$ hyperplanes and image compatibility of three rank-one matrices. All statements are formalized in Lean.
+\end{abstract}
+\maketitle
+
+\begin{theorem}\label{thm:bound}
+Let $U,V$ be finite-dimensional spaces over $K=\mathbb F_q$, $q>2$, and let $C\leq\operatorname{Hom}_K(U,V)$ be spanned by nonzero-row rank-one maps $R_i=v_i u_i$, with $u_i\in U^*$ and $v_i\in V$. Suppose $\psi:C\to\operatorname{Hom}_K(U,V)$ is linear and preserves the kernel and image of every element of $C$. If $\dim\langle v_i\rangle\leq q$, there is $A\in\operatorname{GL}(V)$ such that $\psi(M)=AM$ for every $M\in C$.
+\end{theorem}
+\begin{lemma}\label{lem:pencil}
+Suppose at most $q+1$ nonzero linear functionals have kernels covering $U$. Any two distinct members of the family have distinct kernels, and for any three distinct members $u_i,u_j,u_k$,
+\[
+ u_i=a u_j+b u_k \qquad(a,b\ne0).
+\]
+\end{lemma}
+\begin{proof}
+By the finite-field avoidance lemma of \cite{extension}, at most $q$ nonzero functionals have a simultaneous nonzero evaluation. Thus removing any member of the covering family gives a vector on which all remaining functionals are nonzero. The omitted functional must vanish there. This proves pairwise separation of kernels.
+
+Fix distinct $i,j,k$ and suppose $y\in\ker u_j\cap\ker u_k$ with $u_i(y)\ne0$. Choose $x$ nonzero under every functional except $u_i$, so $u_i(x)=0$. Along $x+t y$, $t\in K$, the two functionals $u_j,u_k$ never vanish. Each other functional vanishes for at most one value of $t$: it is either nonzero at $x$, or it is $u_i$ and nonzero at $y$. At most $q-1$ functionals remain, so some $t$ avoids all of them, a contradiction. Therefore $\ker u_j\cap\ker u_k\subseteq\ker u_i$. Since $u_j,u_k$ are independent, $u_i=a u_j+b u_k$; pairwise kernel separation forces $a,b\ne0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bound}]
+Every $\psi(R_i)$ is a scalar multiple $c_iR_i$ with $c_i\ne0$, because its kernel and image equal those of $R_i$ (for a zero generator choose $c_i=1$). Select a basis of the column span among the generators, with index set $J$, $|J|\le q$. Choose $x$ satisfying $u_j(x)\ne0$ for all $j\in J$. By the common-evaluation argument of \cite{extension}, equality of kernels of codewords induces an invertible linear map $A$ on $V$ agreeing with $\psi$ on the generators evaluated nontrivially at $x$. In particular $Av_j=c_jv_j$ for $j\in J$.
+
+Fix another generator $R_i$. If $J\cup\{i\}$ admits a common nonzero evaluation, the same argument gives $B\in\operatorname{GL}(V)$ agreeing with $\psi$ on that set. Then $A$ and $B$ agree on the basis and hence on $v_i$. Alternatively, if $v_i$ lies in the span of $J\setminus\{j\}$ for some $j\in J$, use the common evaluation of $(J\setminus\{j\})\cup\{i\}$, which has at most $q$ members, to get agreement on $v_i$ in the same way. Thus it remains to consider the case $|J|=q$, $v_i$ uses every basis vector with a nonzero coefficient, and the kernels of the $q+1$ rows indexed by $J\cup\{i\}$ cover $U$.
+
+Take distinct $j,k\in J$. Since $q\ge3$ and $v_i$ has full basis support, $v_i,v_j,v_k$ are independent. By Lemma~\ref{lem:pencil}, $u_i=a u_j+b u_k$ with $a,b\ne0$. Choose $z$ with $u_j(z)=1$ and $u_k(z)=0$. Let $M=R_i+R_j+R_k$. Kernel and image preservation of the generators give $\psi(M)=c_i R_i+c_jR_j+c_kR_k$. Image preservation for $M$ supplies $w$ with $Mw=\psi(M)z$. Comparing the three independent column vectors yields
+\[
+ u_i(w)=c_i a,\qquad u_j(w)=c_j,\qquad u_k(w)=0.
+\]
+The row relation then gives $c_i a=a c_j$, so $c_i=c_j$. The index $j$ was arbitrary, hence $A$ acts on the whole column span as $c_i$ times the identity. Thus $Av_i=c_iv_i$, and $\psi(R_i)=AR_i$ also in this final case. Agreement on all generators gives the assertion by linearity.
+\end{proof}
+
+\paragraph{Scope and verification.} The earlier kernel-only extension theorem \cite{extension} has the sufficient condition $\dim\langle v_i\rangle<q$, which is sharp under kernel preservation alone \cite{sharp}. The additional image-space condition of Gorla--Salizzoni's Question 2.10 \cite{gs} extends the sufficient range by one dimension. Our separate counterexample \cite{counterexample} has ambient and column-span dimension $q+2$, so the intermediate dimension $q+1$ remains unresolved by these results. Lean verifies the covering-family relation, independent-column image calculation, and the final extension on the actual linear-map code as \texttt{extension\_column\_span\_le\_field}. Literature priority and independent human mathematical review remain pending.
+
+\begin{thebibliography}{4}
+\bibitem{extension} P. Gaur, A large-alphabet extension theorem for rank-one-generated codes, FG024, 2026.
+\bibitem{sharp} P. Gaur, Sharpness of kernel-preserving extension bounds for rank-one-generated codes, FG027, 2026.
+\bibitem{counterexample} P. Gaur, A counterexample to the rank-one-generated rank-metric extension property, FG025, 2026.
+\bibitem{gs} E. Gorla and F. Salizzoni, MacWilliams' Extension Theorem for rank-metric codes, \emph{J. Symbolic Comput.} 122 (2024), 102263. arXiv:2304.13341.
+\end{thebibliography}
+\end{document}

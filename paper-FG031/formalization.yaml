@@ -1,0 +1,63 @@
+version: v0.4
+project:
+  name: Rank-metric extension at the field-size column-span boundary
+  description: >-
+    For a finite field of order q at least three, every normalized kernel- and
+    image-preserving linear map on a rank-one-generated code extends by
+    invertible left composition when the generating column span has dimension
+    at most q.
+  authors: [Pragyaan Gaur]
+  responsible_maintainers: [Pragyaan Gaur]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO, cs.IT]
+  msc2020: [94B05, 15A04]
+sources:
+  - title: Rank-metric extension at the field-size column-span boundary
+    authors: [Pragyaan Gaur]
+    type: paper
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG031/paper.pdf
+    location: Theorem 1
+    relationship: formalizes
+    author_endorsement: participated
+  - title: MacWilliams' Extension Theorem for rank-metric codes
+    authors: [Elisa Gorla, Flavio Salizzoni]
+    type: paper
+    id: arXiv:2304.13341
+    location: Question 2.10
+    relationship: background
+related_formalizations: []
+status:
+  scope: Actual code submodules of linear maps, prescribed kernel and image preservation on every codeword, and an invertible left extension at column-span dimension at most the alphabet size.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DiscreteGeometry.RankMetricExtension.extension_column_span_le_field
+      file: DiscreteGeometry/RankMetricBoundary.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG031/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: Derived the covering-pencil relation and compatibility argument, then verified the complete Lean theorem and manuscript.
+  notes: The author selected and directed the research. No AI system is credited as an author.
+fidelity:
+  divergences: >-
+    Matrices are represented by actual linear maps. The generating family may
+    have arbitrary index type. The theorem assumes nonzero row functionals,
+    but also allows zero column vectors. The field-size condition uses Fact.
+review:
+  status: agent-reviewed
+  notes: Independent human mathematical and literature-priority review pending.
+alignment:
+  statements:
+    - source: Theorem 1
+      lean: DiscreteGeometry.RankMetricExtension.extension_column_span_le_field
+      module: PaperFG031Challenge
+      status: proved
