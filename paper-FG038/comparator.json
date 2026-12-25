@@ -1,0 +1,18 @@
+{
+  "challenge_module": "PaperFG038Challenge",
+  "solution_module": "PaperFG038Solution",
+  "theorem_names": [
+    "DiscreteGeometry.RankMetricExactBoundary.sharp_both_column_dimension"
+  ],
+  "definition_names": [
+    "DiscreteGeometry.RankMetricExactBoundary.I",
+    "DiscreteGeometry.RankMetricExactBoundary.Domain",
+    "DiscreteGeometry.RankMetricExactBoundary.Target"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

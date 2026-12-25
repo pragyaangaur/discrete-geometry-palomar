@@ -34,5 +34,6 @@ Standalone statement surfaces and complete Lean developments for principal resul
 - [FG035 — Exact enumeration of minimum regulus completions at the single missing line](paper-FG035/formalization.yaml) ([manuscript](paper-FG035/paper.pdf))
 - [FG036 — A five-dimensional rank-two saturating system in every degree-five finite field extension](paper-FG036/formalization.yaml) ([manuscript](paper-FG036/paper.pdf))
 - [FG037 — The exact rank-two saturation minimum in degree five](paper-FG037/formalization.yaml) ([manuscript](paper-FG037/paper.pdf))
+- [FG038 — Sharpness of the column-span threshold for kernel- and image-preserving rank-metric maps](paper-FG038/formalization.yaml) ([manuscript](paper-FG038/paper.pdf))
 
 Each selected result has independent Mathlib-only Challenge declarations and a Solution linked to the full ported proof. Challenge placeholders are intentional. The papers and formalizations await independent mathematical review.

@@ -1,0 +1,56 @@
+version: v0.4
+project:
+  name: Sharpness of the column-span threshold for kernel- and image-preserving rank-metric maps
+  description: >-
+    For every finite field of order q greater than two, a rank-one-generated code has dimension q+2 and generating column span q+1. A linear map on the code preserves every kernel and image yet has no invertible left extension, while an invertible right extension exists.
+  authors: [Pragyaan Gaur]
+  responsible_maintainers: [Pragyaan Gaur]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: [94B05, 15A69]
+sources:
+  - title: Sharpness of the column-span threshold for kernel- and image-preserving rank-metric maps
+    authors: [Pragyaan Gaur]
+    type: paper
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG038/paper.pdf
+    location: Theorem 1
+    relationship: formalizes
+    author_endorsement: participated
+related_formalizations: []
+status:
+  scope: For every finite field of order q greater than two, a rank-one-generated code has dimension q+2 and generating column span q+1. A linear map on the code preserves every kernel and image yet has no invertible left extension, while an invertible right extension exists.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DiscreteGeometry.RankMetricExactBoundary.sharp_both_column_dimension
+      file: DiscreteGeometry/RankMetricExactBoundary.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: paper-FG038/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: Independently developed the boundary construction from the pencil of row functionals, checked its complete Lean implementation, and prepared separate challenge and solution surfaces.
+  notes: The author selected and directed the research. No AI system is credited as an author.
+fidelity:
+  divergences: >-
+    The domain is a product of three field coordinates and the target is
+    the function space on Option K. The theorem quantifies over the
+    actual linear-map code, with nonzero rank-one rows and columns,
+    dimensions, kernel and image identities and left and right
+    extension assertions.
+review:
+  status: agent-reviewed
+  notes: Independent human mathematical and literature-priority review pending.
+alignment:
+  statements:
+    - source: Theorem 1
+      lean: DiscreteGeometry.RankMetricExactBoundary.sharp_both_column_dimension
+      module: PaperFG038Challenge
+      status: proved

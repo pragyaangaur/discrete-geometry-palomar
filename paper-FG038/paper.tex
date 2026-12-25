@@ -1,0 +1,50 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Sharpness of the column-span threshold for kernel- and image-preserving rank-metric maps}
+\author{Pragyaan Gaur}
+\begin{document}
+\begin{abstract}
+For every finite field of order $q>2$, we construct a rank-one-generated code of maps from a three-dimensional space to a $(q+1)$-dimensional space, with code dimension $q+2$. A linear code map preserves the kernel and image of every codeword but has no invertible left extension. The map does admit a right extension. Together with a previously proved positive theorem through column-span dimension $q$, this gives the exact threshold for left extension under both normalized preservation conditions. The counterexample and its full properties are formalized in Lean.
+\end{abstract}
+\maketitle
+Let $K$ be a finite field of order $q>2$. In \cite{boundary} we showed that a linear map on a rank-one-generated code preserving the kernel and image of every element extends by invertible left composition if the span of the generating columns has dimension at most $q$. The counterexamples in \cite{counter} have column-span dimension $q+2$. We resolve the remaining boundary $q+1$ for left composition.
+
+\begin{theorem}\label{main}
+For every finite field $K$ of order $q>2$, there is a rank-one-generated subspace $C\leq\operatorname{Hom}_K(K^3,K^{q+1})$ of dimension $q+2$ with generating columns spanning the entire target. There exists a linear map $\psi:C\to\operatorname{Hom}_K(K^3,K^{q+1})$ such that $\ker\psi(M)=\ker M$ and $\operatorname{im}\psi(M)=\operatorname{im}M$ for every $M\in C$, but there is no invertible $A:K^{q+1}\to K^{q+1}$ with $\psi(M)=AM$ for all $M$. There is an invertible right factor $B$ such that $\psi(M)=MB$.
+\end{theorem}
+\begin{proof}
+Index the target coordinates by $I=K\cup\{\infty\}$. Let $e_i$ be the coordinate vectors and $s=\sum_{i\in I}e_i$ the all-one vector. For $(x,y,z)\in K^3$, define row functionals
+\[
+ r_i(x,y,z)=x-iy\quad(i\in K),\qquad
+ r_\infty(x,y,z)=y,\qquad w(x,y,z)=z.
+\]
+All are nonzero. Take the rank-one generators $R_i=e_i r_i$ for $i\in I$ and $S=sw$. For a coefficient vector $b\in K^I$ and scalar $c\in K$ set
+\[
+ M(b,c)=\sum_{i\in I} b_iR_i+cS.
+\]
+This map has $i$th output coordinate $b_i r_i(x,y,z)+cz$. The generators are independent. For each $i$, evaluate a linear dependence on a vector with $r_i=1$ and $z=0$, then inspect its $i$th output coordinate to show $b_i=0$. Evaluating on $(0,0,1)$ gives $c=0$. Thus the code $C$ has dimension $q+2$ and its columns include the full coordinate basis.
+
+Choose $\lambda\in K\setminus\{0,1\}$. Define the linear map
+$\psi(M(b,c))=M(b,\lambda c)$.
+
+For every input $(x,y,z)$, one of the $q+1$ rows $r_i$ vanishes: if $y=0$ choose $i=\infty$, and otherwise choose $i=x/y$. If $M(b,c)(x,y,z)=0$, this coordinate forces $cz=0$ and then all $b_i r_i(x,y,z)=0$. Conversely those equations imply the output is zero. Since $\lambda\ne0$, replacing $c$ by $\lambda c$ leaves the zero condition equivalent. Hence the kernels agree.
+
+Let $B(x,y,z)=(x,y,\lambda z)$. This is invertible, and $M(b,c)B=M(b,\lambda c)$ directly from the coordinate formula. It follows that the images agree and the stated right extension exists.
+
+Suppose an invertible left factor $A$ agrees on all codewords. Since the $R_i$ are fixed by $\psi$ and have nonzero rows, $Ae_i=e_i$ for every $i$. Thus $As=s$. But $\psi(S)=\lambda S$ forces $As=\lambda s$, which contradicts $s\ne0$ and $\lambda\ne1$.
+\end{proof}
+
+\paragraph{Scope.}
+The conclusion combines with the positive theorem in \cite{boundary} to show that $q$ is the largest uniform column-span dimension guaranteeing left extension for kernel- and image-preserving maps on rank-one-generated codes over $K$. The construction admits the invertible right factor displayed above. It therefore addresses the left-composition threshold, while the separate $(q+2)$-dimensional counterexamples of \cite{counter} exclude both two-sided and transpose extension forms in the setting of Gorla and Salizzoni's Question 2.10 \cite{gs}.
+
+\paragraph{Verification and provenance.}
+The Lean module \texttt{RankMetricExactBoundary.lean} constructs the actual linear-map code as the range of an injective parameterization. It checks the precise code dimension, the spanning nonzero rank-one rows and columns, the normalized kernel and image identities, impossibility of invertible left composition, and existence of an invertible right composition. The principal declaration \texttt{sharp\_both\_column\_dimension} combines these properties for all finite fields of size at least three. The construction was obtained from the pencil of row functionals in \cite{sharp,counter} by introducing an independent third input coordinate and retaining the full coordinate target. Comprehensive literature priority and independent human mathematical review remain pending.
+
+\begin{thebibliography}{9}
+\bibitem{boundary} P. Gaur, Rank-metric extension at the field-size column-span boundary, FG031, 2026.
+\bibitem{counter} P. Gaur, A counterexample to the rank-one-generated rank-metric extension property, FG025, 2026.
+\bibitem{sharp} P. Gaur, Sharpness of kernel-preserving extension bounds for rank-one-generated codes, FG027, 2026.
+\bibitem{gs} E. Gorla and F. Salizzoni, MacWilliams' Extension Theorem for rank-metric codes, \emph{J. Symbolic Comput.} 122 (2024), 102263. arXiv:2304.13341.
+\end{thebibliography}
+\end{document}
