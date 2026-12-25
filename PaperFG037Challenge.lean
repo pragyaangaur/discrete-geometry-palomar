@@ -10,20 +10,6 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-namespace DiscreteGeometry.SaturationFive
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable [Fintype K] [Fintype F] [DecidableEq K] [DecidableEq F]
-variable [FiniteDimensional K F]
-
-def RankTwoSaturating (U : Submodule K (F × F × F)) : Prop :=
-  ∀ v : F × F × F, ∃ u ∈ U, ∃ w ∈ U, ∃ a b : F, v = a • u + b • w
-
-def RankOneSaturating (U : Submodule K (F × F × F)) : Prop :=
-  ∀ v : F × F × F, ∃ u ∈ U, ∃ a : F, v = a • u
-
-end DiscreteGeometry.SaturationFive
-
 namespace DiscreteGeometry.SaturationLower
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
@@ -32,18 +18,18 @@ variable [FiniteDimensional K F]
 
 theorem binary_lower (U : Submodule K (F × F × F))
     (hK : Fintype.card K=2) (hd : Module.finrank K F=5)
-    (hs : SaturationFive.RankTwoSaturating U) : 5≤Module.finrank K U := by
+    (hs : (∀ v : F × F × F, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F, v = a • x + b • y)) : 5≤Module.finrank K U := by
   sorry
 
 theorem nonbinary_lower (U : Submodule K (F × F × F))
     (hK : 3≤Fintype.card K) (hd : Module.finrank K F=5)
-    (hs : SaturationFive.RankTwoSaturating U) : 5≤Module.finrank K U := by
+    (hs : (∀ v : F × F × F, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F, v = a • x + b • y)) : 5≤Module.finrank K U := by
   sorry
 
 theorem saturation_exact (hd : Module.finrank K F=5) :
     (∃ U : Submodule K (F × F × F), Module.finrank K U=5 ∧
-      SaturationFive.RankTwoSaturating U ∧ ¬ SaturationFive.RankOneSaturating U) ∧
-    (∀ U : Submodule K (F × F × F), SaturationFive.RankTwoSaturating U → 5≤Module.finrank K U) := by
+      (∀ v : F × F × F, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F, v = a • x + b • y) ∧ ¬ (∀ v : F × F × F, ∃ x ∈ U, ∃ a : F, v = a • x)) ∧
+    (∀ U : Submodule K (F × F × F), (∀ v : F × F × F, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F, v = a • x + b • y) → 5≤Module.finrank K U) := by
   sorry
 
 end DiscreteGeometry.SaturationLower

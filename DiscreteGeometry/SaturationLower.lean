@@ -708,15 +708,15 @@ theorem saturation_exact_internal (hd : Module.finrank K F=5) :
     exact nonbinary_lower_internal U (by omega) hd hU
 theorem binary_lower (U : Submodule K (F × F × F))
     (hK : Fintype.card K=2) (hd : Module.finrank K F=5)
-    (hs : SaturationFive.RankTwoSaturating U) : 5≤Module.finrank K U := binary_lower_internal U hK hd hs
+    (hs : (∀ v : F × F × F, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F, v = a • x + b • y)) : 5≤Module.finrank K U := binary_lower_internal U hK hd hs
 
 theorem nonbinary_lower (U : Submodule K (F × F × F))
     (hK : 3≤Fintype.card K) (hd : Module.finrank K F=5)
-    (hs : SaturationFive.RankTwoSaturating U) : 5≤Module.finrank K U := nonbinary_lower_internal U hK hd hs
+    (hs : (∀ v : F × F × F, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F, v = a • x + b • y)) : 5≤Module.finrank K U := nonbinary_lower_internal U hK hd hs
 
 theorem saturation_exact (hd : Module.finrank K F=5) :
     (∃ U : Submodule K (F × F × F), Module.finrank K U=5 ∧
-      SaturationFive.RankTwoSaturating U ∧ ¬ SaturationFive.RankOneSaturating U) ∧
-    (∀ U : Submodule K (F × F × F), SaturationFive.RankTwoSaturating U → 5≤Module.finrank K U) := saturation_exact_internal hd
+      (∀ v : F × F × F, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F, v = a • x + b • y) ∧ ¬ (∀ v : F × F × F, ∃ x ∈ U, ∃ a : F, v = a • x)) ∧
+    (∀ U : Submodule K (F × F × F), (∀ v : F × F × F, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F, v = a • x + b • y) → 5≤Module.finrank K U) := saturation_exact_internal hd
 
 end DiscreteGeometry.SaturationLower
