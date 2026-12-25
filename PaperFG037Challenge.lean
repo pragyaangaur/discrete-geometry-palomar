@@ -1,10 +1,28 @@
 module
 
-public import DiscreteGeometry.SaturationFive
+public import Mathlib.FieldTheory.Finiteness
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.FieldTheory.PrimitiveElement
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Projectivization.Cardinality
 public import Mathlib.LinearAlgebra.Projectivization.Subspace
+public import Mathlib.Tactic
 
 @[expose] public section
+
+namespace DiscreteGeometry.SaturationFive
+
+variable {K F : Type*} [Field K] [Field F] [Algebra K F]
+variable [Fintype K] [Fintype F] [DecidableEq K] [DecidableEq F]
+variable [FiniteDimensional K F]
+
+def RankTwoSaturating (U : Submodule K (F × F × F)) : Prop :=
+  ∀ v : F × F × F, ∃ u ∈ U, ∃ w ∈ U, ∃ a b : F, v = a • u + b • w
+
+def RankOneSaturating (U : Submodule K (F × F × F)) : Prop :=
+  ∀ v : F × F × F, ∃ u ∈ U, ∃ a : F, v = a • u
+
+end DiscreteGeometry.SaturationFive
 
 namespace DiscreteGeometry.SaturationLower
 
