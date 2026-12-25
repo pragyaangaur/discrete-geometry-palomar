@@ -18,7 +18,7 @@ sources:
   - title: Formal weight-profile bounds and small binary asymmetric covering codes
     authors: [Pragyaan Gaur]
     type: paper
-    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG030/paper.pdf
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/0a720539ed4e658b0d1a6e5358937079383df2c7/paper-FG030/paper.pdf
     location: Theorems 1 and 2
     relationship: formalizes
     author_endorsement: participated
