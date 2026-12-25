@@ -61,7 +61,7 @@ def Perfect (C : Set (I → Mat)) : Prop :=
 
 end Ball
 
-local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+local instance primeTwoFact : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
 abbrev F64 := GaloisField 2 6
 

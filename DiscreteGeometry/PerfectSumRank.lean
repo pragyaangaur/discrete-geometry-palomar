@@ -341,7 +341,7 @@ theorem perfect_kernel (e : SyndSix ≃ₗ[K] L) :
 
 end SyndromeConstruction
 
-local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+local instance primeTwoFact : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
 abbrev F64 := GaloisField 2 6
 
