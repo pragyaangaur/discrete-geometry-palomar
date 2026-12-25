@@ -18,7 +18,7 @@ sources:
   - title: Rank-metric extension at the field-size column-span boundary
     authors: [Pragyaan Gaur]
     type: paper
-    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/main/paper-FG031/paper.pdf
+    id: https://github.com/pragyaangaur/discrete-geometry-palomar/blob/b1ba866bdc88a522bb821b294f54c6c8656b0c4d/paper-FG031/paper.pdf
     location: Theorem 1
     relationship: formalizes
     author_endorsement: participated
