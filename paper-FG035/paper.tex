@@ -1,0 +1,53 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Counting minimum cutting completions when one regulus line is missing}
+\author{Pragyaan Gaur}
+\begin{document}
+\begin{abstract}
+We complete the labeled enumeration of minimum cutting completions of prescribed generator lines in $\mathrm{PG}(3,q)$ when all but one of the lines of a ruling are prescribed. For every $q\ge3$, the number is $q(q^2-1)+\binom{q+1}{2}$. The first summand counts exterior-induced completions, and the second counts completions using two points on the sole missing line. The exact classification and finite cardinality theorem are fully formalized in Lean.
+\end{abstract}
+\maketitle
+
+Let $R_u$ and $T_v$ be the two rulings of the hyperbolic quadric of rank-one projective $2\times2$ matrices over $\mathbb F_q$, and let $H_{u,v}$ be the plane through $R_u$ and $T_v$. A cutting set meets every plane in a spanning set. Fix $q$ complete lines from the first ruling, with sole missing line $R_u$. Let $B_0$ be their union, of size $q(q+1)$.
+
+The general minimum theorem in \cite{optimal} gives that any minimum cutting completion of $B_0$ has size $q(q+1)+2$. We classify the two additional points and count every such set. For $q\ge3$, the prescribed lines include three complete generators, so the special-flag sufficiency lemma of \cite{optimal} applies: a point set containing them is cutting if each $H_{a,v}$ meets the set outside $T_v$.
+
+\begin{theorem}\label{thm:last}
+For a fixed prescribed family of $q$ complete generator lines of one ruling of $Q^+(3,q)$ with $q\ge3$, the number of cutting completions of minimum size $q(q+1)+2$ is
+\[
+ q(q^2-1)+\binom{q+1}{2}.
+\]
+Exactly $q(q^2-1)$ contain an exterior point, and the remaining $\binom{q+1}{2}$ consist of the prescribed lines together with two distinct points on the missing line.
+\end{theorem}
+\begin{proof}
+Let $B$ be a minimum completion. For every $v$ the plane $H_{u,v}$ requires an extra point outside $T_v$, since every prescribed line meets it only in $T_v$. An extra point outside $R_u$ belongs to at most one of these $q+1$ planes. As there are only two extras and $q+1\ge4$, at least one extra point $P$ lies on $R_u$.
+
+First suppose $B$ contains an exterior point $X$. The two extras must be $P$ and $X$. Write $P=R_u\cap T_v$. In $H_{u,v}$ the prescribed lines and $P$ lie in $T_v$, so $X$ belongs to $H_{u,v}\setminus T_v$. Since $X$ is outside $R_u$, exactly one choice of $v$ has this property. Thus $X$ determines the entire completion, and by the exterior completion theorem in \cite{optimal}, every exterior point yields such a minimum cutting set. There are $q(q^2-1)$ exterior points, giving that many distinct completions.
+
+Next suppose $B$ has no exterior point. Every extra then lies on a generator line of the first ruling. Since every line except $R_u$ is already entirely contained in $B_0$, both extras lie on $R_u$. Conversely take any two distinct points $P,P'$ on $R_u$. For every $H_{u,v}$, at most one of them can belong to $T_v$, and both lie in the plane. Hence the plane contains one of them outside $T_v$. For every prescribed index $a\ne u$, the complete line $R_a$ supplies a point off $T_v$ in $H_{a,v}$. The special-flag sufficiency lemma proves $B_0\cup\{P,P'\}$ is cutting. These choices are counted by $\binom{q+1}{2}$.
+
+The two classes are disjoint, yielding the claimed total.
+\end{proof}
+
+\begin{theorem}\label{thm:all}
+For every fixed family of $r$ prescribed complete generator lines with $3\le r\le q$, the exact minimum cardinality is $rq+q+2$, and the number of completions attaining it is
+\[
+ q(q^2-1)+\begin{cases}
+ 0,&r<q,\\
+ \binom{q+1}{2},&r=q.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+The minimum and count for $r<q$ follow from \cite{lower,optimal}; the new boundary count is Theorem~\ref{thm:last}.
+\end{proof}
+
+\paragraph{Verification and scope.} The Lean proof uses actual finite sets of normalized matrix representatives and the previously defined cutting predicate, quantifying over all three-dimensional subspaces. The declarations \texttt{last\_exterior\_shape}, \texttt{last\_with\_exterior\_card} and \texttt{last\_without\_equation} prove the classification and enumerate the two classes. The principal theorems \texttt{last\_optimal\_completion\_count} and \texttt{all\_minimum\_completion\_counts} verify the exact cardinalities for every finite field. The independent Python checker enumerates every possible two-extra-point set, applies the missing-line flag constraints, and checks every actual projective plane for the surviving sets. At $q=3,5,7$ these give respectively 30, 135 and 364 completions. The result completes the labeled minimum-completion enumeration for fixed prescribed families of at least three lines and at least one missing line. General equivalence-orbit enumeration and literature priority review remain pending; the source context is Contribution 24 of the research supplement \cite{supplement}.
+
+\begin{thebibliography}{3}
+\bibitem{lower} P. Gaur, Lower bounds and equality structure for cutting completions of prescribed regulus lines, FG033, 2026.
+\bibitem{optimal} P. Gaur, Exact minimum cutting completions of prescribed regulus lines, FG034, 2026.
+\bibitem{supplement} S. Kurz et al., \emph{Forty-Two Problems in Finite Geometry and Codes}, research supplement, Contribution 24, 2026.
+\end{thebibliography}
+\end{document}

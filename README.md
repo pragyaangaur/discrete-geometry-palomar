@@ -31,5 +31,6 @@ Standalone statement surfaces and complete Lean developments for principal resul
 - [FG031 — Rank-metric extension at the field-size column-span boundary](paper-FG031/formalization.yaml) ([manuscript](paper-FG031/paper.pdf))
 - [FG033 — Lower bounds and equality structure for cutting completions of prescribed regulus lines](paper-FG033/formalization.yaml) ([manuscript](paper-FG033/paper.pdf))
 - [FG034 — Exact minimum cutting completions of prescribed regulus lines](paper-FG034/formalization.yaml) ([manuscript](paper-FG034/paper.pdf))
+- [FG035 — Exact enumeration of minimum regulus completions at the single missing line](paper-FG035/formalization.yaml) ([manuscript](paper-FG035/paper.pdf))
 
 Each selected result has independent Mathlib-only Challenge declarations and a Solution linked to the full ported proof. Challenge placeholders are intentional. The papers and formalizations await independent mathematical review.
