@@ -8,8 +8,7 @@
   ],
   "definition_names": [
     "DiscreteGeometry.SaturationFive.RankTwoSaturating",
-    "DiscreteGeometry.SaturationFive.RankOneSaturating",
-    "DiscreteGeometry.SaturationLower.V"
+    "DiscreteGeometry.SaturationFive.RankOneSaturating"
   ],
   "permitted_axioms": [
     "propext",

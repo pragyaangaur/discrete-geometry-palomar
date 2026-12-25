@@ -447,7 +447,7 @@ theorem saturating_cover (U : Submodule K (V F))
     exact H.add_mem (H.smul_mem a ((mk_mem_points H u hu0).mp hxH))
       (H.smul_mem b ((mk_mem_points H w hw0).mp hyH))
 
-theorem binary_lower (U : Submodule K (V F))
+theorem binary_lower_internal (U : Submodule K (V F))
     (hK : Fintype.card K=2) (hd : Module.finrank K F=5)
     (hs : SaturationFive.RankTwoSaturating U) : 5≤Module.finrank K U := by
   classical
@@ -488,7 +488,7 @@ theorem binary_exact (hK : Fintype.card K=2) (hd : Module.finrank K F=5) :
     (∃ U : Submodule K (V F), Module.finrank K U=5 ∧
       SaturationFive.RankTwoSaturating U ∧ ¬ SaturationFive.RankOneSaturating U) ∧
     (∀ U : Submodule K (V F), SaturationFive.RankTwoSaturating U → 5≤Module.finrank K U) :=
-  ⟨SaturationFive.saturation_dimension_five hd,fun U h => binary_lower U hK hd h⟩
+  ⟨SaturationFive.saturation_dimension_five hd,fun U h => binary_lower_internal U hK hd h⟩
 
 
 theorem imagePoints_projective_bound (U : Submodule K (V F)) :
@@ -621,7 +621,7 @@ theorem polynomial_line_bound (q s l : ℕ) (hq : 3≤q)
     omega
   exact hL.trans haux
 
-theorem nonbinary_lower (U : Submodule K (V F))
+theorem nonbinary_lower_internal (U : Submodule K (V F))
     (hK : 3≤Fintype.card K) (hd : Module.finrank K F=5)
     (hs : SaturationFive.RankTwoSaturating U) : 5≤Module.finrank K U := by
   classical
@@ -696,14 +696,27 @@ theorem nonbinary_lower (U : Submodule K (V F))
   have he : 1 + q^5 + (q^5)^2 = q^10+q^5+1 := by ring
   omega
 
-theorem saturation_exact (hd : Module.finrank K F=5) :
+theorem saturation_exact_internal (hd : Module.finrank K F=5) :
     (∃ U : Submodule K (V F), Module.finrank K U=5 ∧
       SaturationFive.RankTwoSaturating U ∧ ¬ SaturationFive.RankOneSaturating U) ∧
     (∀ U : Submodule K (V F), SaturationFive.RankTwoSaturating U → 5≤Module.finrank K U) := by
   refine ⟨SaturationFive.saturation_dimension_five hd,?_⟩
   intro U hU
   by_cases h : Fintype.card K=2
-  · exact binary_lower U h hd hU
+  · exact binary_lower_internal U h hd hU
   · have hh : 1<Fintype.card K := Fintype.one_lt_card
-    exact nonbinary_lower U (by omega) hd hU
+    exact nonbinary_lower_internal U (by omega) hd hU
+theorem binary_lower (U : Submodule K (F × F × F))
+    (hK : Fintype.card K=2) (hd : Module.finrank K F=5)
+    (hs : SaturationFive.RankTwoSaturating U) : 5≤Module.finrank K U := binary_lower_internal U hK hd hs
+
+theorem nonbinary_lower (U : Submodule K (F × F × F))
+    (hK : 3≤Fintype.card K) (hd : Module.finrank K F=5)
+    (hs : SaturationFive.RankTwoSaturating U) : 5≤Module.finrank K U := nonbinary_lower_internal U hK hd hs
+
+theorem saturation_exact (hd : Module.finrank K F=5) :
+    (∃ U : Submodule K (F × F × F), Module.finrank K U=5 ∧
+      SaturationFive.RankTwoSaturating U ∧ ¬ SaturationFive.RankOneSaturating U) ∧
+    (∀ U : Submodule K (F × F × F), SaturationFive.RankTwoSaturating U → 5≤Module.finrank K U) := saturation_exact_internal hd
+
 end DiscreteGeometry.SaturationLower
