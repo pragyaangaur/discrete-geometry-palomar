@@ -12,24 +12,28 @@ public import Mathlib.Tactic
 
 namespace DiscreteGeometry.SaturationLower
 
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable [Fintype K] [Fintype F] [DecidableEq K] [DecidableEq F]
-variable [FiniteDimensional K F]
+universe resultU resultV
 
-theorem binary_lower (U : Submodule K (F × F × F))
-    (hK : Fintype.card K=2) (hd : Module.finrank K F=5)
-    (hs : (∀ v : F × F × F, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F, v = a • x + b • y)) : 5≤Module.finrank K U := by
+variable {K₀ : Type resultU} {F₀ : Type resultV}
+variable [baseField : Field K₀] [extensionField : Field F₀] [extensionAlgebra : Algebra K₀ F₀]
+variable [baseFinite : Fintype K₀] [extensionFinite : Fintype F₀]
+variable [baseDecidable : DecidableEq K₀] [extensionDecidable : DecidableEq F₀]
+variable [extensionDimension : FiniteDimensional K₀ F₀]
+
+theorem binary_lower (U : Submodule K₀ (F₀ × F₀ × F₀))
+    (hK : Fintype.card K₀=2) (hd : Module.finrank K₀ F₀=5)
+    (hs : (∀ v : F₀ × F₀ × F₀, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F₀, v = a • x + b • y)) : 5≤Module.finrank K₀ U := by
   sorry
 
-theorem nonbinary_lower (U : Submodule K (F × F × F))
-    (hK : 3≤Fintype.card K) (hd : Module.finrank K F=5)
-    (hs : (∀ v : F × F × F, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F, v = a • x + b • y)) : 5≤Module.finrank K U := by
+theorem nonbinary_lower (U : Submodule K₀ (F₀ × F₀ × F₀))
+    (hK : 3≤Fintype.card K₀) (hd : Module.finrank K₀ F₀=5)
+    (hs : (∀ v : F₀ × F₀ × F₀, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F₀, v = a • x + b • y)) : 5≤Module.finrank K₀ U := by
   sorry
 
-theorem saturation_exact (hd : Module.finrank K F=5) :
-    (∃ U : Submodule K (F × F × F), Module.finrank K U=5 ∧
-      (∀ v : F × F × F, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F, v = a • x + b • y) ∧ ¬ (∀ v : F × F × F, ∃ x ∈ U, ∃ a : F, v = a • x)) ∧
-    (∀ U : Submodule K (F × F × F), (∀ v : F × F × F, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F, v = a • x + b • y) → 5≤Module.finrank K U) := by
+theorem saturation_exact (hd : Module.finrank K₀ F₀=5) :
+    (∃ U : Submodule K₀ (F₀ × F₀ × F₀), Module.finrank K₀ U=5 ∧
+      (∀ v : F₀ × F₀ × F₀, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F₀, v = a • x + b • y) ∧ ¬ (∀ v : F₀ × F₀ × F₀, ∃ x ∈ U, ∃ a : F₀, v = a • x)) ∧
+    (∀ U : Submodule K₀ (F₀ × F₀ × F₀), (∀ v : F₀ × F₀ × F₀, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F₀, v = a • x + b • y) → 5≤Module.finrank K₀ U) := by
   sorry
 
 end DiscreteGeometry.SaturationLower

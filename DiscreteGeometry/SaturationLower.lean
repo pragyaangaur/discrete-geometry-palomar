@@ -706,17 +706,28 @@ theorem saturation_exact_internal (hd : Module.finrank K F=5) :
   · exact binary_lower_internal U h hd hU
   · have hh : 1<Fintype.card K := Fintype.one_lt_card
     exact nonbinary_lower_internal U (by omega) hd hU
-theorem binary_lower (U : Submodule K (F × F × F))
-    (hK : Fintype.card K=2) (hd : Module.finrank K F=5)
-    (hs : (∀ v : F × F × F, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F, v = a • x + b • y)) : 5≤Module.finrank K U := binary_lower_internal U hK hd hs
+section ComparedSurface
 
-theorem nonbinary_lower (U : Submodule K (F × F × F))
-    (hK : 3≤Fintype.card K) (hd : Module.finrank K F=5)
-    (hs : (∀ v : F × F × F, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F, v = a • x + b • y)) : 5≤Module.finrank K U := nonbinary_lower_internal U hK hd hs
+universe resultU resultV
 
-theorem saturation_exact (hd : Module.finrank K F=5) :
-    (∃ U : Submodule K (F × F × F), Module.finrank K U=5 ∧
-      (∀ v : F × F × F, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F, v = a • x + b • y) ∧ ¬ (∀ v : F × F × F, ∃ x ∈ U, ∃ a : F, v = a • x)) ∧
-    (∀ U : Submodule K (F × F × F), (∀ v : F × F × F, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F, v = a • x + b • y) → 5≤Module.finrank K U) := saturation_exact_internal hd
+variable {K₀ : Type resultU} {F₀ : Type resultV}
+variable [baseField : Field K₀] [extensionField : Field F₀] [extensionAlgebra : Algebra K₀ F₀]
+variable [baseFinite : Fintype K₀] [extensionFinite : Fintype F₀]
+variable [baseDecidable : DecidableEq K₀] [extensionDecidable : DecidableEq F₀]
+variable [extensionDimension : FiniteDimensional K₀ F₀]
 
+theorem binary_lower (U : Submodule K₀ (F₀ × F₀ × F₀))
+    (hK : Fintype.card K₀=2) (hd : Module.finrank K₀ F₀=5)
+    (hs : (∀ v : F₀ × F₀ × F₀, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F₀, v = a • x + b • y)) : 5≤Module.finrank K₀ U := binary_lower_internal U hK hd hs
+
+theorem nonbinary_lower (U : Submodule K₀ (F₀ × F₀ × F₀))
+    (hK : 3≤Fintype.card K₀) (hd : Module.finrank K₀ F₀=5)
+    (hs : (∀ v : F₀ × F₀ × F₀, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F₀, v = a • x + b • y)) : 5≤Module.finrank K₀ U := nonbinary_lower_internal U hK hd hs
+
+theorem saturation_exact (hd : Module.finrank K₀ F₀=5) :
+    (∃ U : Submodule K₀ (F₀ × F₀ × F₀), Module.finrank K₀ U=5 ∧
+      (∀ v : F₀ × F₀ × F₀, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F₀, v = a • x + b • y) ∧ ¬ (∀ v : F₀ × F₀ × F₀, ∃ x ∈ U, ∃ a : F₀, v = a • x)) ∧
+    (∀ U : Submodule K₀ (F₀ × F₀ × F₀), (∀ v : F₀ × F₀ × F₀, ∃ x ∈ U, ∃ y ∈ U, ∃ a b : F₀, v = a • x + b • y) → 5≤Module.finrank K₀ U) := saturation_exact_internal hd
+
+end ComparedSurface
 end DiscreteGeometry.SaturationLower
